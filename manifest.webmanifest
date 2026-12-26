@@ -1,0 +1,16 @@
+{
+  "name": "Chinese 1000 words",
+  "short_name": "Chinese 1000",
+  "description": "Learn 1,000 intermediate Chinese words with flashcards, quizzes and stroke-by-stroke writing.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#c3231b",
+  "theme_color": "#c3231b",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Chinese 1000 words</title>
+<meta name="description" content="Learn 1,000 intermediate Chinese words with flashcards, quizzes, stroke-by-stroke writing and example sentences.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Chinese 1000">
+<meta name="theme-color" content="#c3231b">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-regular.css" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap" crossorigin>
+<style>
+/* Red lacquer field, white practice-book squares with red guide lines, porcelain blue for the one action that matters. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0d0b);--ink:light-dark(#21110e,#f8ebe6);--soft:light-dark(#6d5550,#c9aca4);--line:light-dark(#ecd9d4,#472a25);--red:light-dark(#c3231b,#8f1a14);--redtx:light-dark(#b01d16,#ff9a8c);--blue:light-dark(#1a45bd,#9db8ff);--onblue:light-dark(#fff,#0d1a40);--tint:light-dark(#fdf0ed,#2d1714);--paper:#fffdfb;--pink:#ffd9d2;
+--kai:"LXGW WenKai","Kaiti SC",STKaiti,KaiTi,serif;--han:"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,var(--han);overflow-x:clip;padding-bottom:84px}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.15}[hidden]{display:none!important}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;border-radius:10px;padding:8px 16px;background:var(--tint);touch-action:manipulation}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.pri{background:var(--blue);color:var(--onblue);font-weight:700}
+.wrap{max-width:760px;margin:auto;padding-inline:16px}
+.stage{background:var(--red);color:#fff;padding-block:14px 22px}
+.stage :focus-visible{outline-color:#fff}
+.stage button,.stage select{background:#0003;color:#fff}
+.stage select{border:0;border-radius:10px;min-height:44px;padding:8px 12px;max-width:100%}option{color:#111;background:#fff}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}
+.sq{display:grid;gap:0;margin:14px auto 0;background:var(--paper);border:3px solid var(--paper);outline:2px solid #ffffff59;outline-offset:4px;border-radius:3px}
+.sq span,.pad{aspect-ratio:1;position:relative;display:grid;place-items:center;color:#21110e;font-family:var(--kai);line-height:1;border:1px solid #d9544a;
+background:linear-gradient(#e9a59d,#e9a59d) 50% 0/1px 100% no-repeat,linear-gradient(#e9a59d,#e9a59d) 0 50%/100% 1px no-repeat,var(--paper)}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--blue)}
+.stage .bar{background:#0003}.stage .bar i{background:#fff}
+.py{font-size:26px;font-weight:500;line-height:1.2}.en{font-size:19px}
+.soft{color:var(--soft)}
+nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;max-width:150px;background:none;display:grid;justify-items:center;gap:1px;padding:4px;font-size:14px;color:var(--soft);line-height:1.2}
+nav b{font:22px/1.2 var(--kai)}nav button[aria-current=page]{color:var(--redtx);font-weight:700;background:var(--tint)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#card{padding-block:18px;text-align:center}
+#answer{min-height:96px;display:grid;align-content:center;gap:4px}
+.eg{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}.zh b{color:var(--redtx);font-weight:400}
+#grades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+#grades button{display:grid;padding:9px 4px;font-weight:700;line-height:1.25}#grades small{font-weight:400;font-size:14px}
+#show{width:100%;margin-top:14px;min-height:56px}
+.tools{justify-content:center;margin-top:14px}
+#stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);margin-top:8px;padding-block:18px}
+#stats b{display:block;font-size:28px;line-height:1.1}#stats div{font-size:14px;color:var(--soft)}#stats b{color:var(--ink)}
+.set{border-top:1px solid var(--line);padding-block:12px}.set select{border:1px solid var(--line);background:var(--bg);border-radius:10px;min-height:44px;padding:6px 10px}
+.set label{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:5px}
+input[type=checkbox]{width:24px;height:24px;accent-color:var(--blue)}
+.big{font-size:32px;font-weight:700;line-height:1.1}
+</style>
+<main id="learn">
+ <section class="stage"><div class="wrap">
+  <h1 class="row sp" style="font-size:20px"><span>Chinese 1000 words</span><span id="count" style="font-weight:400;font-size:16px"></span></h1>
+  <div class="bar" style="margin-top:10px"><i id="prog" style="width:0"></i></div>
+  <div id="squares" class="sq" lang="zh-CN"></div>
+  <div id="done" hidden style="padding-block:44px 30px"><p class="big" id="doneT"></p><p id="doneP" style="margin-top:8px"></p></div>
+ </div></section>
+ <div class="wrap">
+  <section id="card" aria-live="polite">
+   <div id="answer"></div>
+   <button id="show" class="pri">Show answer</button>
+   <div id="grades" hidden><button data-g="0">Again<small>later today</small></button><button data-g="1" class="pri">Good<small id="gG"></small></button><button data-g="2">Easy<small id="gE"></small></button></div>
+   <div class="row tools" id="ctools"><button id="cSay">Listen</button><button id="cMore">Details</button><button id="undo" hidden>Undo</button></div>
+  </section>
+  <section id="more" hidden style="padding-block:20px"><button id="extra" class="pri" style="width:100%;min-height:56px">Learn 10 more words</button></section>
+  <section id="stats"></section>
+  <section class="set">
+   <label>New words from <select id="sTopic"></select></label>
+   <label>New words a day <select id="sNew"><option>5</option><option>10</option><option>20</option><option>30</option></select></label>
+   <label>Show first <select id="sDir"><option value="zh">Chinese</option><option value="en">English</option></select></label>
+   <label>Say the word when the answer shows <input type="checkbox" id="sAuto"></label>
+   <p class="soft" id="sync" style="font-size:14px;margin-top:6px"></p>
+  </section>
+ </div>
+</main>
+
+<style>
+#quiz .stage select{flex:1 1 140px}#qAsk{min-height:170px;display:grid;place-items:center;text-align:center;padding-block:18px}
+#qAsk .h{font:clamp(44px,15vw,84px)/1.1 var(--kai)}#qAsk .t{font-size:30px;line-height:1.2;font-weight:500}
+#qOpts{display:grid;gap:10px;padding-block:18px}
+#qOpts button{min-height:58px;font-size:18px;text-align:start;border:2px solid transparent}#qOpts .z{font:28px/1.2 var(--kai)}
+#qOpts .ok{border-color:var(--blue);font-weight:700}#qOpts .no{border-color:var(--redtx);text-decoration:line-through}
+#qOpts small{font-size:15px;color:var(--soft);font-weight:400;font-family:Outfit,sans-serif;margin-inline-start:8px}
+#qMiss button{width:100%;display:flex;gap:12px;align-items:baseline;text-align:start;margin-top:8px}
+</style>
+<main id="quiz" hidden>
+ <section class="stage"><div class="wrap">
+  <div class="row sp"><h1 style="font-size:20px">Quiz</h1><span id="qN"></span></div>
+  <div class="row" style="margin-top:10px"><select id="qTopic" aria-label="Quiz words"></select><select id="qKind" aria-label="Question type"><option value="mix">Mixed questions</option><option value="zh">Chinese to English</option><option value="en">English to Chinese</option><option value="py">Pinyin to Chinese</option><option value="au">Listening</option></select></div>
+  <div id="qAsk"></div>
+ </div></section>
+ <div class="wrap"><div id="qOpts"></div><button id="qNext" class="pri" style="width:100%;min-height:56px" hidden>Next</button><div id="qMiss"></div></div>
+</main>
+
+<style>
+#padbox{width:min(100%,37vh,400px);margin:14px auto 0;background:var(--paper);border:3px solid var(--paper);outline:2px solid #ffffff59;outline-offset:4px;border-radius:3px}
+#pad{touch-action:none;overflow:hidden}#pad svg{position:absolute;inset:0;width:100%;height:100%}
+#wChars{justify-content:center;margin-top:16px}#wChars span{font:26px/1 var(--kai);width:44px;height:44px;display:grid;place-items:center;border-radius:8px;border:2px solid #ffffff66}#wChars .on{background:#fff;color:#21110e}
+</style>
+<main id="write" hidden>
+ <section class="stage"><div class="wrap">
+  <div class="row sp"><h1 style="font-size:20px">Write</h1><select id="wTopic" aria-label="Words to write"></select></div>
+  <div style="text-align:center;margin-top:12px"><p class="py" id="wPy"></p><p class="en" id="wEn"></p></div>
+  <div id="padbox"><div id="pad" class="pad"></div></div>
+  <div id="wChars" class="row"></div>
+ </div></section>
+ <div class="wrap" style="padding-block:14px">
+  <p id="wMsg" aria-live="polite" style="text-align:center;min-height:48px"></p>
+  <div class="row tools" style="margin-top:0"><button id="wShow">Show strokes</button><button id="wAgain">Start over</button><button id="wSay">Listen</button><button id="wNext" class="pri">Next word</button></div>
+  <label class="row" style="justify-content:center;margin-top:12px"><input type="checkbox" id="wOut" checked> Show a faint outline to trace</label>
+ </div>
+</main>
+
+<style>
+#search{width:100%;min-height:50px;border:0;border-radius:10px;padding:8px 14px;background:#fff;color:#21110e;margin-top:10px}#search::placeholder{color:#75605b}
+#topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));column-gap:24px}
+#topics button{background:none;border-radius:0;border-bottom:1px solid var(--line);padding:12px 0;text-align:start;display:grid;gap:7px}
+#topics b{font-size:17px}#topics .z{font-family:var(--han);font-size:14px;color:var(--soft)}
+#list button{width:100%;background:none;border-radius:0;border-bottom:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr) auto;gap:12px;align-items:center;text-align:start;line-height:1.3}
+#list .z{font:22px/1.25 var(--han)}#list small{font-size:14px;color:var(--soft);display:block}
+.st{font-size:13px;padding:2px 8px;border-radius:9px;background:var(--tint);color:var(--soft)}.st.k{background:var(--blue);color:var(--onblue)}.st:empty{display:none}
+</style>
+<main id="words" hidden>
+ <section class="stage"><div class="wrap"><h1 style="font-size:20px">Words</h1>
+  <input id="search" type="search" placeholder="Search Chinese, pinyin or English" aria-label="Search words" autocomplete="off"></div></section>
+ <div class="wrap" style="padding-block:14px"><div id="lhead" class="row sp" hidden><h2 id="lT" style="font-size:22px"></h2><div class="row"><button id="lStudy">Study this topic</button><button id="lBack">All topics</button></div></div>
+  <div id="topics"></div><div id="list"></div>
+  <p id="foot" class="soft" style="font-size:14px;padding-block:20px">Stroke data: Hanzi Writer and Make Me a Hanzi (Arphic Public License). Lettering: LXGW WenKai (Open Font License).</p>
+  <div class="row" style="margin-bottom:10px"><button id="bSave">Save a backup</button><button id="bLoad">Restore a backup</button><input type="file" id="bFile" accept=".json,application/json" hidden></div>
+  <button id="reset">Reset all progress</button><span id="resetQ" hidden class="row"><span>Erase every saved word and start again?</span><button id="resetY">Erase progress</button><button id="resetN">Keep it</button></span>
+ </div>
+</main>
+
+<style>
+dialog{border:0;padding:0;width:min(100%,620px);max-width:100%;max-height:92dvh;margin:auto auto 0;border-radius:16px 16px 0 0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#1c0d0b99}@media(min-width:700px){dialog{margin:auto;border-radius:16px}}
+#dTop{background:var(--red);color:#fff;padding:12px 16px 20px;text-align:center}#dTop .h{font:clamp(40px,13vw,68px)/1.15 var(--kai);margin-top:4px}
+#dTop button{background:#0003;color:#fff}
+#dB{padding:16px;display:grid;gap:14px}#dB h3{font-size:17px}
+.zh{font:22px/1.45 var(--kai)}
+#toast{position:fixed;inset:auto 16px 92px;margin:auto;width:fit-content;max-width:90vw;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:9}
+</style>
+<dialog id="dlg" aria-labelledby="dH"><div id="dTop"><div class="row sp"><span id="dSt"></span><button id="dX">Close</button></div><p class="h" id="dH" lang="zh-CN"></p><p class="py" id="dPy"></p><p class="en" id="dEn"></p></div>
+ <div id="dB"><div class="row"><button id="dSay">Listen</button><button id="dW">Practise writing</button><button id="dK"></button></div>
+  <section id="own" hidden style="display:grid;gap:8px"><h3>In a sentence</h3><div id="ownT"></div><div><button id="ownSay">Listen to the sentence</button></div></section>
+</div></dialog>
+<div id="toast" role="status" hidden></div>
+<nav aria-label="Sections"><button data-t="learn"><b>学</b>Learn</button><button data-t="quiz"><b>考</b>Quiz</button><button data-t="write"><b>写</b>Write</button><button data-t="words"><b>词</b>Words</button></nav>
+
+<script src="vendor/hanzi-writer.min.js"></script>
+<script>{
+// Words in list order, 50 per topic: [Chinese, pinyin, English]. A word's id is its position.
+const W=[["责任感","zérèngǎn","sense of responsibility"],
+["诚实","chéngshí","honest"],
+["谦虚","qiānxū","humble"],
+["自信","zìxìn","confident"],
+["勇敢","yǒnggǎn","brave"],
+["坚强","jiānqiáng","strong-willed"],
+["耐心","nàixīn","patient; patience"],
+["细心","xìxīn","attentive; careful"],
+["认真","rènzhēn","serious; conscientious"],
+["慷慨","kāngkǎi","generous"],
+["自私","zìsī","selfish"],
+["固执","gùzhí","stubborn"],
+["乐观","lèguān","optimistic"],
+["悲观","bēiguān","pessimistic"],
+["开朗","kāilǎng","cheerful; outgoing"],
+["内向","nèixiàng","introverted"],
+["外向","wàixiàng","extroverted"],
+["独立","dúlì","independent"],
+["成熟","chéngshú","mature"],
+["可靠","kěkào","reliable"],
+["值得信赖","zhídé xìnlài","trustworthy"],
+["体贴","tǐtiē","considerate"],
+["善良","shànliáng","kind-hearted"],
+["严格","yángé","strict"],
+["宽容","kuānróng","tolerant; forgiving"],
+["敏感","mǐngǎn","sensitive"],
+["机智","jīzhì","quick-witted"],
+["聪明","cōngming","intelligent"],
+["谨慎","jǐnshèn","cautious"],
+["果断","guǒduàn","decisive"],
+["犹豫","yóuyù","hesitate; hesitant"],
+["坦率","tǎnshuài","frank; straightforward"],
+["诚恳","chéngkěn","sincere"],
+["有礼貌","yǒu lǐmào","polite"],
+["傲慢","àomàn","arrogant"],
+["自律","zìlǜ","self-disciplined"],
+["勤奋","qínfèn","diligent; hardworking"],
+["懒惰","lǎnduò","lazy"],
+["积极","jījí","positive; proactive"],
+["消极","xiāojí","negative; passive"],
+["顽强","wánqiáng","tenacious; resilient"],
+["忠诚","zhōngchéng","loyal"],
+["谦逊","qiānxùn","modest"],
+["冲动","chōngdòng","impulsive"],
+["理智","lǐzhì","rational; sensible"],
+["细致","xìzhì","meticulous; detailed"],
+["圆滑","yuánhuá","tactful; socially smooth"],
+["热情","rèqíng","enthusiastic; warm"],
+["负责","fùzé","responsible; to be in charge"],
+["坚持不懈","jiānchí bú xiè","persevere; persistent"],
+["情绪","qíngxù","emotion"],
+["感受","gǎnshòu","feeling; experience"],
+["焦虑","jiāolǜ","anxiety; anxious"],
+["紧张","jǐnzhāng","nervous; tense"],
+["沮丧","jǔsàng","dejected"],
+["失望","shīwàng","disappointed"],
+["欣慰","xīnwèi","gratified; relieved"],
+["满足","mǎnzú","satisfied"],
+["愉快","yúkuài","pleasant; happy"],
+["兴奋","xīngfèn","excited"],
+["激动","jīdòng","moved; excited"],
+["愤怒","fènnù","furious; anger"],
+["恼火","nǎohuǒ","annoyed"],
+["委屈","wěiqu","feel wronged"],
+["尴尬","gāngà","embarrassed; awkward"],
+["羞愧","xiūkuì","ashamed"],
+["内疚","nèijiù","guilty"],
+["遗憾","yíhàn","regret; regrettable"],
+["怀念","huáiniàn","to miss; reminisce"],
+["思念","sīniàn","to long for"],
+["感激","gǎnjī","grateful"],
+["感动","gǎndòng","moved; touched"],
+["欣赏","xīnshǎng","appreciate"],
+["羡慕","xiànmù","envy; admire"],
+["嫉妒","jídù","jealous"],
+["恐惧","kǒngjù","fear"],
+["害怕","hàipà","afraid"],
+["担忧","dānyōu","worry"],
+["烦恼","fánnǎo","trouble; distress"],
+["忧虑","yōulǜ","anxiety; concern"],
+["平静","píngjìng","calm"],
+["安心","ānxīn","at ease"],
+["放松","fàngsōng","relaxed"],
+["疲惫","píbèi","exhausted"],
+["孤独","gūdú","lonely"],
+["寂寞","jìmò","lonely; lonesome"],
+["失落","shīluò","downhearted"],
+["绝望","juéwàng","desperate; hopeless"],
+["希望","xīwàng","hope"],
+["期待","qīdài","look forward to"],
+["热爱","rè'ài","love; passion"],
+["厌烦","yànfán","fed up; bored"],
+["厌恶","yànwù","dislike; detest"],
+["惊讶","jīngyà","surprised"],
+["震惊","zhènjīng","shocked"],
+["犹豫不决","yóuyù bù jué","indecisive"],
+["心烦意乱","xīnfán-yìluàn","upset; confused"],
+["心满意足","xīnmǎn-yìzú","perfectly content"],
+["百感交集","bǎigǎn jiāojí","mixed emotions"],
+["释然","shìrán","feel relieved; let go"],
+["亲戚","qīnqi","relative"],
+["长辈","zhǎngbèi","elder; senior family member"],
+["晚辈","wǎnbèi","younger generation"],
+["配偶","pèiǒu","spouse"],
+["伴侣","bànlǚ","partner"],
+["岳父","yuèfù","father-in-law (wife's father)"],
+["岳母","yuèmǔ","mother-in-law (wife's mother)"],
+["公公","gōnggong","father-in-law (husband's father)"],
+["婆婆","pópo","mother-in-law (husband's mother)"],
+["兄弟姐妹","xiōngdì jiěmèi","siblings"],
+["独生子女","dúshēng zǐnǚ","only child"],
+["亲子关系","qīnzǐ guānxì","parent-child relationship"],
+["家庭背景","jiātíng bèijǐng","family background"],
+["家务","jiāwù","housework"],
+["分担","fēndān","share; shoulder (a burden)"],
+["照顾","zhàogù","look after"],
+["抚养","fǔyǎng","raise; bring up"],
+["赡养","shànyǎng","support elderly parents"],
+["陪伴","péibàn","keep company"],
+["沟通","gōutōng","communicate"],
+["相处","xiāngchǔ","get along"],
+["信任","xìnrèn","trust"],
+["尊重","zūnzhòng","respect"],
+["理解","lǐjiě","understand"],
+["包容","bāoróng","accommodate; tolerate"],
+["冲突","chōngtū","conflict"],
+["争吵","zhēngchǎo","quarrel"],
+["和解","héjiě","reconcile"],
+["妥协","tuǒxié","compromise"],
+["误会","wùhuì","misunderstanding"],
+["道歉","dàoqiàn","apologise"],
+["原谅","yuánliàng","forgive"],
+["鼓励","gǔlì","encourage"],
+["支持","zhīchí","support"],
+["安慰","ānwèi","comfort"],
+["陪同","péitóng","accompany"],
+["交往","jiāowǎng","associate; interact"],
+["友谊","yǒuyì","friendship"],
+["友情","yǒuqíng","friendship"],
+["邻居","línjū","neighbour"],
+["同事","tóngshì","colleague"],
+["熟人","shúrén","acquaintance"],
+["陌生人","mòshēngrén","stranger"],
+["人脉","rénmài","personal network"],
+["关系","guānxì","relationship"],
+["亲密","qīnmì","intimate; close"],
+["疏远","shūyuǎn","become distant"],
+["团聚","tuánjù","reunite"],
+["分离","fēnlí","separation"],
+["牵挂","qiānguà","be concerned about"],
+["课程","kèchéng","course; curriculum"],
+["科目","kēmù","school subject"],
+["学科","xuékē","academic discipline"],
+["教材","jiàocái","textbook; teaching material"],
+["讲义","jiǎngyì","lecture notes"],
+["作业","zuòyè","homework; assignment"],
+["论文","lùnwén","academic paper; thesis"],
+["报告","bàogào","report"],
+["考试","kǎoshì","examination"],
+["测验","cèyàn","test; quiz"],
+["成绩","chéngjì","result; grade"],
+["分数","fēnshù","score; mark"],
+["评估","pínggū","assess; evaluation"],
+["评价","píngjià","evaluate; appraisal"],
+["反馈","fǎnkuì","feedback"],
+["研究","yánjiū","research; study"],
+["实验","shíyàn","experiment"],
+["假设","jiǎshè","hypothesis; assume"],
+["理论","lǐlùn","theory"],
+["实践","shíjiàn","practice"],
+["知识","zhīshi","knowledge"],
+["技能","jìnéng","skill"],
+["能力","nénglì","ability; capability"],
+["理解力","lǐjiělì","comprehension"],
+["记忆","jìyì","memory; memorise"],
+["复习","fùxí","revise; review"],
+["预习","yùxí","prepare a lesson"],
+["自学","zìxué","self-study"],
+["进修","jìnxiū","further study"],
+["培训","péixùn","training"],
+["讲座","jiǎngzuò","lecture; seminar"],
+["研讨会","yántǎohuì","seminar; workshop"],
+["学术","xuéshù","academic"],
+["学位","xuéwèi","academic degree"],
+["文凭","wénpíng","diploma"],
+["奖学金","jiǎngxuéjīn","scholarship"],
+["毕业","bìyè","graduate"],
+["入学","rùxué","enrol; enter school"],
+["申请","shēnqǐng","apply"],
+["录取","lùqǔ","admit; enrol"],
+["导师","dǎoshī","supervisor; mentor"],
+["教授","jiàoshòu","professor"],
+["校长","xiàozhǎng","principal; headmaster"],
+["同学","tóngxué","classmate"],
+["校园","xiàoyuán","campus"],
+["图书馆","túshūguǎn","library"],
+["资料","zīliào","materials; information"],
+["参考","cānkǎo","refer to; reference"],
+["专注","zhuānzhù","concentrate"],
+["掌握","zhǎngwò","master; grasp"],
+["职业","zhíyè","profession; occupation"],
+["行业","hángyè","industry"],
+["职位","zhíwèi","position; post"],
+["岗位","gǎngwèi","job post"],
+["雇主","gùzhǔ","employer"],
+["雇员","gùyuán","employee"],
+["同事","tóngshì","colleague"],
+["上司","shàngsi","superior; boss"],
+["下属","xiàshǔ","subordinate"],
+["部门","bùmén","department"],
+["团队","tuánduì","team"],
+["合作","hézuò","cooperate"],
+["协调","xiétiáo","coordinate"],
+["管理","guǎnlǐ","manage; management"],
+["领导","lǐngdǎo","lead; leadership"],
+["执行","zhíxíng","execute; implement"],
+["安排","ānpái","arrange"],
+["分配","fēnpèi","allocate; assign"],
+["任务","rènwu","task"],
+["职责","zhízé","duties; responsibility"],
+["效率","xiàolǜ","efficiency"],
+["表现","biǎoxiàn","performance"],
+["业绩","yèjì","performance; achievement"],
+["目标","mùbiāo","goal; target"],
+["期限","qīxiàn","deadline; time limit"],
+["进度","jìndù","progress"],
+["加班","jiābān","work overtime"],
+["值班","zhíbān","be on duty"],
+["轮班","lúnbān","shift work"],
+["请假","qǐngjià","request leave"],
+["休假","xiūjià","take leave"],
+["辞职","cízhí","resign"],
+["解雇","jiěgù","dismiss; fire"],
+["招聘","zhāopìn","recruit"],
+["面试","miànshì","interview"],
+["简历","jiǎnlì","résumé; CV"],
+["合同","hétong","contract"],
+["薪水","xīnshuǐ","salary"],
+["福利","fúlì","benefits"],
+["晋升","jìnshēng","promotion"],
+["调职","diàozhí","transfer to another post"],
+["培训","péixùn","training"],
+["会议","huìyì","meeting"],
+["议程","yìchéng","agenda"],
+["决策","juécè","decision-making"],
+["提案","tí'àn","proposal"],
+["汇报","huìbào","report; brief"],
+["谈判","tánpàn","negotiate"],
+["职业发展","zhíyè fāzhǎn","career development"],
+["绩效","jìxiào","work performance"],
+["表达","biǎodá","express"],
+["说明","shuōmíng","explain; instructions"],
+["解释","jiěshì","explain"],
+["描述","miáoshù","describe"],
+["陈述","chénshù","state; present"],
+["阐述","chǎnshù","elaborate"],
+["强调","qiángdiào","emphasise"],
+["指出","zhǐchū","point out"],
+["提及","tíjí","mention"],
+["引用","yǐnyòng","quote; cite"],
+["讨论","tǎolùn","discuss"],
+["辩论","biànlùn","debate"],
+["争论","zhēnglùn","argue"],
+["建议","jiànyì","suggestion; advise"],
+["意见","yìjiàn","opinion"],
+["观点","guāndiǎn","viewpoint"],
+["立场","lìchǎng","position; stance"],
+["理由","lǐyóu","reason"],
+["证据","zhèngjù","evidence"],
+["结论","jiélùn","conclusion"],
+["通知","tōngzhī","notify; notice"],
+["宣布","xuānbù","announce"],
+["传达","chuándá","convey; communicate"],
+["转告","zhuǎngào","pass on a message"],
+["回应","huíyìng","respond"],
+["回复","huífù","reply"],
+["询问","xúnwèn","inquire"],
+["咨询","zīxún","consult"],
+["请教","qǐngjiào","ask for advice"],
+["打断","dǎduàn","interrupt"],
+["倾听","qīngtīng","listen attentively"],
+["聆听","língtīng","listen"],
+["误解","wùjiě","misunderstand"],
+["澄清","chéngqīng","clarify"],
+["承认","chéngrèn","admit; acknowledge"],
+["否认","fǒurèn","deny"],
+["承诺","chéngnuò","promise; commitment"],
+["保证","bǎozhèng","guarantee"],
+["抱怨","bàoyuàn","complain"],
+["批评","pīpíng","criticise"],
+["赞扬","zànyáng","praise"],
+["鼓掌","gǔzhǎng","applaud"],
+["谈话","tánhuà","conversation"],
+["口音","kǒuyīn","accent"],
+["方言","fāngyán","dialect"],
+["流利","liúlì","fluent"],
+["准确","zhǔnquè","accurate"],
+["含糊","hánhu","vague; ambiguous"],
+["语气","yǔqì","tone of voice"],
+["措辞","cuòcí","wording"],
+["社会","shèhuì","society"],
+["文化","wénhuà","culture"],
+["传统","chuántǒng","tradition"],
+["习俗","xísú","custom"],
+["节日","jiérì","festival"],
+["庆典","qìngdiǎn","celebration; ceremony"],
+["仪式","yíshì","ceremony; ritual"],
+["信仰","xìnyǎng","belief; faith"],
+["价值观","jiàzhíguān","values"],
+["道德","dàodé","morality"],
+["伦理","lúnlǐ","ethics"],
+["礼仪","lǐyí","etiquette"],
+["规范","guīfàn","norm; standard"],
+["公民","gōngmín","citizen"],
+["人口","rénkǒu","population"],
+["移民","yímín","immigrant; migrate"],
+["民族","mínzú","ethnic group; nation"],
+["多元","duōyuán","diverse; pluralistic"],
+["平等","píngděng","equality"],
+["公平","gōngpíng","fairness"],
+["歧视","qíshì","discrimination"],
+["偏见","piānjiàn","prejudice"],
+["包容","bāoróng","inclusion; tolerance"],
+["贫困","pínkùn","poverty"],
+["富裕","fùyù","affluent"],
+["福利","fúlì","welfare"],
+["慈善","císhàn","charity"],
+["志愿者","zhìyuànzhě","volunteer"],
+["捐赠","juānzèng","donate"],
+["公益","gōngyì","public welfare"],
+["社区","shèqū","community"],
+["邻里","línlǐ","neighbourhood"],
+["治安","zhì'ān","public security"],
+["犯罪","fànzuì","crime"],
+["违法","wéifǎ","break the law"],
+["权利","quánlì","rights"],
+["义务","yìwù","obligation; duty"],
+["责任","zérèn","responsibility"],
+["舆论","yúlùn","public opinion"],
+["媒体","méitǐ","media"],
+["新闻","xīnwén","news"],
+["报道","bàodào","report; coverage"],
+["纪录片","jìlùpiàn","documentary"],
+["艺术","yìshù","art"],
+["文学","wénxué","literature"],
+["表演","biǎoyǎn","performance"],
+["展览","zhǎnlǎn","exhibition"],
+["遗产","yíchǎn","heritage"],
+["文物","wénwù","cultural relic"],
+["身份","shēnfèn","identity; status"],
+["症状","zhèngzhuàng","symptom"],
+["诊断","zhěnduàn","diagnosis; diagnose"],
+["治疗","zhìliáo","treatment; treat"],
+["疗程","liáochéng","course of treatment"],
+["康复","kāngfù","recover; rehabilitation"],
+["预防","yùfáng","prevent; prevention"],
+["检查","jiǎnchá","examination; check"],
+["筛查","shāichá","screening"],
+["化验","huàyàn","laboratory test"],
+["检验","jiǎnyàn","test; examine"],
+["处方","chǔfāng","prescription"],
+["药物","yàowù","medication"],
+["剂量","jìliàng","dosage"],
+["副作用","fùzuòyòng","side effect"],
+["过敏","guòmǐn","allergy; allergic"],
+["感染","gǎnrǎn","infection"],
+["炎症","yánzhèng","inflammation"],
+["发烧","fāshāo","fever"],
+["咳嗽","késou","cough"],
+["头晕","tóuyūn","dizziness"],
+["疼痛","téngtòng","pain"],
+["伤口","shāngkǒu","wound"],
+["出血","chūxuè","bleeding"],
+["骨折","gǔzhé","fracture"],
+["手术","shǒushù","surgery"],
+["麻醉","mázuì","anaesthesia"],
+["住院","zhùyuàn","hospitalisation"],
+["出院","chūyuàn","discharge from hospital"],
+["急诊","jízhěn","emergency department"],
+["病房","bìngfáng","hospital ward"],
+["门诊","ménzhěn","outpatient clinic"],
+["病历","bìnglì","medical record"],
+["病情","bìngqíng","medical condition"],
+["病因","bìngyīn","cause of illness"],
+["并发症","bìngfāzhèng","complication"],
+["慢性病","mànxìngbìng","chronic disease"],
+["传染病","chuánrǎnbìng","infectious disease"],
+["免疫力","miǎnyìlì","immunity"],
+["营养","yíngyǎng","nutrition"],
+["饮食","yǐnshí","diet"],
+["睡眠","shuìmián","sleep"],
+["运动","yùndòng","exercise"],
+["压力","yālì","stress; pressure"],
+["焦虑","jiāolǜ","anxiety"],
+["抑郁","yìyù","depression"],
+["血压","xuèyā","blood pressure"],
+["血糖","xuètáng","blood glucose"],
+["心率","xīnlǜ","heart rate"],
+["体检","tǐjiǎn","health check-up"],
+["护理","hùlǐ","nursing; care"],
+["食材","shícái","ingredient"],
+["调味料","tiáowèiliào","seasoning"],
+["香料","xiāngliào","spice"],
+["酱油","jiàngyóu","soy sauce"],
+["醋","cù","vinegar"],
+["食盐","shíyán","salt"],
+["糖分","tángfèn","sugar content"],
+["油脂","yóuzhī","fat; oil"],
+["蛋白质","dànbáizhì","protein"],
+["碳水化合物","tànshuǐ huàhéwù","carbohydrate"],
+["纤维","xiānwéi","fibre"],
+["热量","rèliàng","calories; energy"],
+["营养价值","yíngyǎng jiàzhí","nutritional value"],
+["新鲜","xīnxiān","fresh"],
+["变质","biànzhì","spoil; deteriorate"],
+["过期","guòqī","expired"],
+["保存","bǎocún","preserve; store"],
+["冷藏","lěngcáng","refrigerate"],
+["冷冻","lěngdòng","freeze"],
+["解冻","jiědòng","defrost"],
+["蒸","zhēng","steam"],
+["煮","zhǔ","boil; cook"],
+["炖","dùn","stew"],
+["炒","chǎo","stir-fry"],
+["煎","jiān","pan-fry"],
+["炸","zhá","deep-fry"],
+["烤","kǎo","roast; bake"],
+["烘焙","hōngbèi","bake"],
+["切碎","qiēsuì","chop finely"],
+["搅拌","jiǎobàn","stir; mix"],
+["腌制","yānzhì","marinate; pickle"],
+["浸泡","jìnpào","soak"],
+["剥皮","bāopí","peel"],
+["切片","qiēpiàn","slice"],
+["口味","kǒuwèi","taste; flavour"],
+["清淡","qīngdàn","light; mild"],
+["油腻","yóunì","greasy"],
+["辛辣","xīnlà","spicy"],
+["酸甜","suāntián","sweet and sour"],
+["苦涩","kǔsè","bitter"],
+["香脆","xiāngcuì","crispy and fragrant"],
+["酥脆","sūcuì","crunchy"],
+["柔软","róuruǎn","soft"],
+["嚼","jiáo","chew"],
+["吞咽","tūnyàn","swallow"],
+["食欲","shíyù","appetite"],
+["胃口","wèikǒu","appetite"],
+["菜单","càidān","menu"],
+["点菜","diǎncài","order food"],
+["结账","jiézhàng","pay the bill"],
+["行程","xíngchéng","itinerary"],
+["旅程","lǚchéng","journey"],
+["目的地","mùdìdì","destination"],
+["景点","jǐngdiǎn","tourist attraction"],
+["观光","guānguāng","sightseeing"],
+["旅游胜地","lǚyóu shèngdì","tourist destination"],
+["护照","hùzhào","passport"],
+["签证","qiānzhèng","visa"],
+["登机牌","dēngjīpái","boarding pass"],
+["航班","hángbān","flight"],
+["转机","zhuǎnjī","transfer flights"],
+["延误","yánwù","delay"],
+["取消","qǔxiāo","cancel"],
+["起飞","qǐfēi","take off"],
+["降落","jiàngluò","land"],
+["行李","xíngli","luggage"],
+["托运","tuōyùn","check in luggage"],
+["随身行李","suíshēn xíngli","carry-on luggage"],
+["海关","hǎiguān","customs"],
+["入境","rùjìng","enter a country"],
+["出境","chūjìng","depart a country"],
+["边境","biānjìng","border"],
+["机场","jīchǎng","airport"],
+["航站楼","hángzhànlóu","terminal"],
+["候机室","hòujīshì","departure lounge"],
+["车站","chēzhàn","station"],
+["月台","yuètái","platform"],
+["车票","chēpiào","ticket"],
+["路线","lùxiàn","route"],
+["导航","dǎoháng","navigation"],
+["堵车","dǔchē","traffic jam"],
+["交通拥堵","jiāotōng yōngdǔ","traffic congestion"],
+["超车","chāochē","overtake"],
+["停车场","tíngchēchǎng","car park"],
+["租车","zūchē","rent a car"],
+["驾驶","jiàshǐ","drive"],
+["乘客","chéngkè","passenger"],
+["司机","sījī","driver"],
+["公共交通","gōnggòng jiāotōng","public transport"],
+["地铁","dìtiě","metro; subway"],
+["高铁","gāotiě","high-speed rail"],
+["渡轮","dùlún","ferry"],
+["码头","mǎtóu","pier; dock"],
+["住宿","zhùsù","accommodation"],
+["预订","yùdìng","reserve; book"],
+["入住","rùzhù","check in"],
+["退房","tuìfáng","check out"],
+["行李寄存","xíngli jìcún","luggage storage"],
+["迷路","mílù","get lost"],
+["偏远","piānyuǎn","remote"],
+["环境","huánjìng","environment"],
+["生态","shēngtài","ecology"],
+["生态系统","shēngtài xìtǒng","ecosystem"],
+["生物多样性","shēngwù duōyàngxìng","biodiversity"],
+["物种","wùzhǒng","species"],
+["栖息地","qīxīdì","habitat"],
+["野生动物","yěshēng dòngwù","wildlife"],
+["濒危","bīnwēi","endangered"],
+["灭绝","mièjué","extinction"],
+["保护区","bǎohùqū","protected area"],
+["森林","sēnlín","forest"],
+["雨林","yǔlín","rainforest"],
+["湿地","shīdì","wetland"],
+["草原","cǎoyuán","grassland"],
+["沙漠","shāmò","desert"],
+["山脉","shānmài","mountain range"],
+["河流","héliú","river"],
+["湖泊","húpō","lake"],
+["海洋","hǎiyáng","ocean"],
+["海岸","hǎi'àn","coast"],
+["珊瑚礁","shānhújiāo","coral reef"],
+["土壤","tǔrǎng","soil"],
+["矿产","kuàngchǎn","mineral resources"],
+["资源","zīyuán","resources"],
+["能源","néngyuán","energy"],
+["可再生能源","kězàishēng néngyuán","renewable energy"],
+["太阳能","tàiyángnéng","solar energy"],
+["风力","fēnglì","wind power"],
+["水力发电","shuǐlì fādiàn","hydroelectric power"],
+["污染","wūrǎn","pollution"],
+["空气质量","kōngqì zhìliàng","air quality"],
+["废气","fèiqì","exhaust gas"],
+["废水","fèishuǐ","wastewater"],
+["垃圾分类","lājī fēnlèi","waste sorting"],
+["回收","huíshōu","recycle"],
+["减少","jiǎnshǎo","reduce"],
+["排放","páifàng","emission; discharge"],
+["温室效应","wēnshì xiàoyìng","greenhouse effect"],
+["气候变化","qìhòu biànhuà","climate change"],
+["全球变暖","quánqiú biànnuǎn","global warming"],
+["可持续","kě chíxù","sustainable"],
+["节约","jiéyuē","conserve; save"],
+["水资源","shuǐ zīyuán","water resources"],
+["干旱","gānhàn","drought"],
+["洪水","hóngshuǐ","flood"],
+["山火","shānhuǒ","wildfire"],
+["地震","dìzhèn","earthquake"],
+["火山","huǒshān","volcano"],
+["自然灾害","zìrán zāihài","natural disaster"],
+["植树","zhíshù","plant trees"],
+["气候","qìhòu","climate"],
+["天气预报","tiānqì yùbào","weather forecast"],
+["气温","qìwēn","air temperature"],
+["湿度","shīdù","humidity"],
+["降雨量","jiàngyǔliàng","rainfall"],
+["降水","jiàngshuǐ","precipitation"],
+["暴雨","bàoyǔ","torrential rain"],
+["阵雨","zhènyǔ","shower"],
+["雷雨","léiyǔ","thunderstorm"],
+["闪电","shǎndiàn","lightning"],
+["打雷","dǎléi","thunder"],
+["台风","táifēng","typhoon"],
+["飓风","jùfēng","hurricane"],
+["季风","jìfēng","monsoon"],
+["风暴","fēngbào","storm"],
+["龙卷风","lóngjuǎnfēng","tornado"],
+["寒潮","háncháo","cold wave"],
+["热浪","rèlàng","heatwave"],
+["干燥","gānzào","dry"],
+["潮湿","cháoshī","humid; damp"],
+["闷热","mēnrè","hot and stuffy"],
+["凉爽","liángshuǎng","cool and refreshing"],
+["寒冷","hánlěng","cold"],
+["结冰","jiébīng","freeze; ice over"],
+["霜冻","shuāngdòng","frost"],
+["海拔","hǎibá","altitude"],
+["纬度","wěidù","latitude"],
+["经度","jīngdù","longitude"],
+["赤道","chìdào","equator"],
+["半球","bànqiú","hemisphere"],
+["大陆","dàlù","continent"],
+["岛屿","dǎoyǔ","island"],
+["半岛","bàndǎo","peninsula"],
+["海峡","hǎixiá","strait"],
+["山谷","shāngǔ","valley"],
+["高原","gāoyuán","plateau"],
+["平原","píngyuán","plain"],
+["盆地","péndì","basin"],
+["瀑布","pùbù","waterfall"],
+["冰川","bīngchuān","glacier"],
+["地形","dìxíng","terrain; landform"],
+["地貌","dìmào","landform"],
+["地质","dìzhì","geology"],
+["板块","bǎnkuài","tectonic plate"],
+["地壳","dìqiào","Earth's crust"],
+["地幔","dìmàn","mantle"],
+["地核","dìhé","core"],
+["地下水","dìxiàshuǐ","groundwater"],
+["潮汐","cháoxī","tide"],
+["洋流","yángliú","ocean current"],
+["商业","shāngyè","commerce; business"],
+["企业","qǐyè","enterprise"],
+["公司","gōngsī","company"],
+["创业","chuàngyè","start a business"],
+["投资","tóuzī","invest; investment"],
+["股东","gǔdōng","shareholder"],
+["股份","gǔfèn","shares; equity"],
+["股票","gǔpiào","stock"],
+["债券","zhàiquàn","bond"],
+["基金","jījīn","fund"],
+["资产","zīchǎn","asset"],
+["负债","fùzhài","liability; debt"],
+["利润","lìrùn","profit"],
+["亏损","kuīsǔn","loss"],
+["收入","shōurù","income"],
+["支出","zhīchū","expenditure"],
+["预算","yùsuàn","budget"],
+["现金","xiànjīn","cash"],
+["贷款","dàikuǎn","loan"],
+["利率","lìlǜ","interest rate"],
+["通货膨胀","tōnghuò péngzhàng","inflation"],
+["汇率","huìlǜ","exchange rate"],
+["货币","huòbì","currency"],
+["市场","shìchǎng","market"],
+["需求","xūqiú","demand"],
+["供应","gōngyìng","supply"],
+["竞争","jìngzhēng","competition"],
+["客户","kèhù","client; customer"],
+["消费者","xiāofèizhě","consumer"],
+["供应商","gōngyìngshāng","supplier"],
+["交易","jiāoyì","transaction; trade"],
+["销售","xiāoshòu","sales"],
+["营销","yíngxiāo","marketing"],
+["品牌","pǐnpái","brand"],
+["产品","chǎnpǐn","product"],
+["服务","fúwù","service"],
+["成本","chéngběn","cost"],
+["定价","dìngjià","pricing"],
+["折扣","zhékòu","discount"],
+["发票","fāpiào","invoice"],
+["税务","shuìwù","taxation"],
+["税收","shuìshōu","tax revenue"],
+["会计","kuàijì","accounting"],
+["审计","shěnjì","audit"],
+["财务","cáiwù","finance"],
+["现金流","xiànjīnliú","cash flow"],
+["经济增长","jīngjì zēngzhǎng","economic growth"],
+["衰退","shuāituì","recession"],
+["收益","shōuyì","return; yield"],
+["风险","fēngxiǎn","risk"],
+["科技","kējì","science and technology"],
+["科学","kēxué","science"],
+["技术","jìshù","technology; technique"],
+["创新","chuàngxīn","innovation"],
+["发明","fāmíng","invention"],
+["研发","yánfā","research and development"],
+["数据","shùjù","data"],
+["数据库","shùjùkù","database"],
+["算法","suànfǎ","algorithm"],
+["程序","chéngxù","program"],
+["软件","ruǎnjiàn","software"],
+["硬件","yìngjiàn","hardware"],
+["系统","xìtǒng","system"],
+["网络","wǎngluò","network; internet"],
+["平台","píngtái","platform"],
+["应用程序","yìngyòng chéngxù","application; app"],
+["人工智能","réngōng zhìnéng","artificial intelligence"],
+["机器学习","jīqì xuéxí","machine learning"],
+["自动化","zìdònghuà","automation"],
+["机器人","jīqìrén","robot"],
+["传感器","chuángǎnqì","sensor"],
+["芯片","xīnpiàn","chip"],
+["处理器","chǔlǐqì","processor"],
+["显示屏","xiǎnshìpíng","display screen"],
+["电池","diànchí","battery"],
+["充电","chōngdiàn","charge"],
+["无线","wúxiàn","wireless"],
+["信号","xìnhào","signal"],
+["隐私","yǐnsī","privacy"],
+["安全性","ānquánxìng","security"],
+["加密","jiāmì","encrypt"],
+["密码","mìmǎ","password"],
+["病毒","bìngdú","virus"],
+["漏洞","lòudòng","vulnerability; bug"],
+["更新","gēngxīn","update"],
+["升级","shēngjí","upgrade"],
+["下载","xiàzài","download"],
+["上传","shàngchuán","upload"],
+["云端","yúnduān","cloud"],
+["虚拟现实","xūnǐ xiànshí","virtual reality"],
+["增强现实","zēngqiáng xiànshí","augmented reality"],
+["实验室","shíyànshì","laboratory"],
+["研究员","yánjiūyuán","researcher"],
+["科学家","kēxuéjiā","scientist"],
+["理论模型","lǐlùn móxíng","theoretical model"],
+["证实","zhèngshí","confirm; verify"],
+["观察","guānchá","observe"],
+["测量","cèliáng","measure"],
+["分析","fēnxī","analyse"],
+["发现","fāxiàn","discover; find"],
+["政府","zhèngfǔ","government"],
+["国家","guójiā","country; state"],
+["政策","zhèngcè","policy"],
+["法律","fǎlǜ","law"],
+["法规","fǎguī","regulation"],
+["宪法","xiànfǎ","constitution"],
+["立法","lìfǎ","legislation"],
+["司法","sīfǎ","judiciary"],
+["行政","xíngzhèng","administration"],
+["选举","xuǎnjǔ","election"],
+["投票","tóupiào","vote"],
+["候选人","hòuxuǎnrén","candidate"],
+["政党","zhèngdǎng","political party"],
+["议会","yìhuì","parliament"],
+["国会","guóhuì","congress"],
+["议员","yìyuán","legislator"],
+["部长","bùzhǎng","minister"],
+["首相","shǒuxiàng","prime minister"],
+["总统","zǒngtǒng","president"],
+["州政府","zhōu zhèngfǔ","state government"],
+["地方政府","dìfāng zhèngfǔ","local government"],
+["部门","bùmén","department"],
+["机构","jīgòu","institution; agency"],
+["官员","guānyuán","official"],
+["公务员","gōngwùyuán","civil servant"],
+["外交","wàijiāo","diplomacy"],
+["外交官","wàijiāoguān","diplomat"],
+["条约","tiáoyuē","treaty"],
+["协议","xiéyì","agreement"],
+["谈判","tánpàn","negotiation"],
+["主权","zhǔquán","sovereignty"],
+["领土","lǐngtǔ","territory"],
+["边界","biānjiè","boundary"],
+["国防","guófáng","national defence"],
+["军队","jūnduì","armed forces"],
+["安全","ānquán","security"],
+["稳定","wěndìng","stability"],
+["改革","gǎigé","reform"],
+["发展","fāzhǎn","development"],
+["预算案","yùsuàn'àn","budget bill"],
+["公共服务","gōnggòng fúwù","public service"],
+["基础设施","jīchǔ shèshī","infrastructure"],
+["问责","wènzé","accountability"],
+["透明度","tòumíngdù","transparency"],
+["腐败","fǔbài","corruption"],
+["贿赂","huìlù","bribery"],
+["执法","zhífǎ","law enforcement"],
+["监管","jiānguǎn","supervision; regulation"],
+["民意","mínyì","public sentiment"],
+["公投","gōngtóu","referendum"],
+["采取","cǎiqǔ","adopt; take"],
+["处理","chǔlǐ","handle; deal with"],
+["解决","jiějué","solve; resolve"],
+["改善","gǎishàn","improve"],
+["维持","wéichí","maintain"],
+["促进","cùjìn","promote"],
+["推动","tuīdòng","drive; advance"],
+["阻止","zǔzhǐ","prevent; stop"],
+["避免","bìmiǎn","avoid"],
+["克服","kèfú","overcome"],
+["面对","miànduì","face; confront"],
+["应对","yìngduì","respond to; cope with"],
+["适应","shìyìng","adapt"],
+["调整","tiáozhěng","adjust"],
+["改变","gǎibiàn","change"],
+["转变","zhuǎnbiàn","transform"],
+["发展","fāzhǎn","develop"],
+["扩大","kuòdà","expand"],
+["缩小","suōxiǎo","reduce; narrow"],
+["增加","zēngjiā","increase"],
+["减少","jiǎnshǎo","decrease"],
+["提高","tígāo","raise; improve"],
+["降低","jiàngdī","lower; reduce"],
+["加强","jiāqiáng","strengthen"],
+["削弱","xuēruò","weaken"],
+["建立","jiànlì","establish"],
+["创建","chuàngjiàn","create; establish"],
+["完成","wánchéng","complete"],
+["实现","shíxiàn","achieve; realise"],
+["达成","dáchéng","reach; achieve"],
+["承担","chéngdān","undertake; bear"],
+["履行","lǚxíng","fulfil; perform"],
+["参与","cānyù","participate"],
+["加入","jiārù","join"],
+["退出","tuìchū","withdraw; exit"],
+["安排","ānpái","arrange"],
+["组织","zǔzhī","organise"],
+["准备","zhǔnbèi","prepare"],
+["计划","jìhuà","plan"],
+["执行","zhíxíng","carry out"],
+["检查","jiǎnchá","inspect; check"],
+["确认","quèrèn","confirm"],
+["比较","bǐjiào","compare"],
+["选择","xuǎnzé","choose"],
+["判断","pànduàn","judge"],
+["分析","fēnxī","analyse"],
+["评估","pínggū","evaluate"],
+["观察","guānchá","observe"],
+["记录","jìlù","record"],
+["总结","zǒngjié","summarise"],
+["明显","míngxiǎn","obvious; evident"],
+["显著","xiǎnzhù","significant; notable"],
+["突出","tūchū","prominent; outstanding"],
+["特殊","tèshū","special; particular"],
+["独特","dútè","unique"],
+["普通","pǔtōng","ordinary"],
+["普遍","pǔbiàn","widespread; common"],
+["罕见","hǎnjiàn","rare"],
+["复杂","fùzá","complicated"],
+["简单","jiǎndān","simple"],
+["详细","xiángxì","detailed"],
+["粗略","cūlüè","rough; cursory"],
+["准确","zhǔnquè","accurate"],
+["精确","jīngquè","precise"],
+["模糊","móhu","vague; blurry"],
+["清晰","qīngxī","clear"],
+["稳定","wěndìng","stable"],
+["不稳定","bù wěndìng","unstable"],
+["持续","chíxù","continuous"],
+["短暂","duǎnzàn","brief; short-lived"],
+["长期","chángqī","long-term"],
+["暂时","zànshí","temporary"],
+["永久","yǒngjiǔ","permanent"],
+["逐渐","zhújiàn","gradually"],
+["迅速","xùnsù","rapidly"],
+["缓慢","huǎnmàn","slowly"],
+["频繁","pínfán","frequent"],
+["偶尔","ǒu'ěr","occasionally"],
+["经常","jīngcháng","often"],
+["罕有","hǎnyǒu","uncommon"],
+["充分","chōngfèn","sufficient; full"],
+["有限","yǒuxiàn","limited"],
+["无限","wúxiàn","unlimited"],
+["丰富","fēngfù","rich; abundant"],
+["缺乏","quēfá","lack; be short of"],
+["充足","chōngzú","adequate; sufficient"],
+["稀少","xīshǎo","scarce"],
+["广泛","guǎngfàn","extensive; broad"],
+["狭窄","xiázhǎi","narrow"],
+["深刻","shēnkè","profound"],
+["肤浅","fūqiǎn","superficial"],
+["合理","hélǐ","reasonable"],
+["恰当","qiàdàng","appropriate"],
+["适当","shìdàng","proper; suitable"],
+["必要","bìyào","necessary"],
+["重要","zhòngyào","important"],
+["关键","guānjiàn","crucial; key"],
+["有效","yǒuxiào","effective"],
+["无效","wúxiào","ineffective"],
+["可靠性","kěkàoxìng","reliability"],
+["一举两得","yì jǔ liǎng dé","kill two birds with one stone"],
+["举一反三","jǔ yī fǎn sān","infer other things from one case"],
+["事半功倍","shì bàn gōng bèi","achieve more with less effort"],
+["坚持不懈","jiān chí bù xiè","persevere"],
+["持之以恒","chí zhī yǐ héng","persist consistently"],
+["实事求是","shí shì qiú shì","seek truth from facts"],
+["取长补短","qǔ cháng bǔ duǎn","learn from strengths and make up weaknesses"],
+["扬长避短","yáng cháng bì duǎn","make best use of strengths"],
+["因材施教","yīn cái shī jiào","teach according to aptitude"],
+["循序渐进","xún xù jiàn jìn","advance step by step"],
+["日积月累","rì jī yuè lěi","accumulate over time"],
+["全力以赴","quán lì yǐ fù","go all out"],
+["尽力而为","jìn lì ér wéi","do one's best"],
+["随机应变","suí jī yìng biàn","adapt to circumstances"],
+["见多识广","jiàn duō shí guǎng","experienced and knowledgeable"],
+["深思熟虑","shēn sī shú lǜ","think carefully"],
+["三思而行","sān sī ér xíng","think before acting"],
+["未雨绸缪","wèi yǔ chóu móu","prepare for a rainy day"],
+["亡羊补牢","wáng yáng bǔ láo","better late than never"],
+["雪中送炭","xuě zhōng sòng tàn","help in someone's hour of need"],
+["锦上添花","jǐn shàng tiān huā","make a good thing even better"],
+["井井有条","jǐng jǐng yǒu tiáo","orderly; well organised"],
+["一目了然","yí mù liǎo rán","clear at a glance"],
+["不言而喻","bù yán ér yù","self-evident"],
+["恍然大悟","huǎng rán dà wù","suddenly realise"],
+["迫不及待","pò bù jí dài","cannot wait"],
+["理所当然","lǐ suǒ dāng rán","as a matter of course"],
+["名副其实","míng fù qí shí","true to one's name"],
+["举足轻重","jǔ zú qīng zhòng","of great importance"],
+["不可思议","bù kě sī yì","unbelievable"],
+["得不偿失","dé bù cháng shī","the gain is not worth the loss"],
+["自相矛盾","zì xiāng máo dùn","contradict oneself"],
+["各有千秋","gè yǒu qiān qiū","each has its merits"],
+["因小失大","yīn xiǎo shī dà","lose the greater for the smaller"],
+["以身作则","yǐ shēn zuò zé","lead by example"],
+["脚踏实地","jiǎo tà shí dì","be practical and down-to-earth"],
+["精益求精","jīng yì qiú jīng","strive for perfection"],
+["集思广益","jí sī guǎng yì","draw on collective wisdom"],
+["众所周知","zhòng suǒ zhōu zhī","as everyone knows"],
+["无微不至","wú wēi bù zhì","meticulous care"],
+["心平气和","xīn píng qì hé","calm and composed"],
+["心有余悸","xīn yǒu yú jì","still shaken"],
+["举棋不定","jǔ qí bù dìng","hesitate; be indecisive"],
+["自然而然","zì rán ér rán","naturally"],
+["一如既往","yì rú jì wǎng","as always"],
+["不知所措","bù zhī suǒ cuò","at a loss"],
+["恰到好处","qià dào hǎo chù","just right"],
+["大同小异","dà tóng xiǎo yì","largely similar"],
+["千方百计","qiān fāng bǎi jì","by every possible means"],
+["无可奈何","wú kě nài hé","have no choice; helpless"],
+["本质","běnzhì","essence; nature"],
+["现象","xiànxiàng","phenomenon"],
+["因素","yīnsù","factor"],
+["条件","tiáojiàn","condition"],
+["基础","jīchǔ","foundation"],
+["前提","qiántí","premise"],
+["原则","yuánzé","principle"],
+["标准","biāozhǔn","standard"],
+["范围","fànwéi","scope; range"],
+["程度","chéngdù","degree; extent"],
+["趋势","qūshì","trend"],
+["方向","fāngxiàng","direction"],
+["过程","guòchéng","process"],
+["阶段","jiēduàn","stage; phase"],
+["结果","jiéguǒ","result"],
+["后果","hòuguǒ","consequence"],
+["影响","yǐngxiǎng","influence; impact"],
+["作用","zuòyòng","function; effect"],
+["意义","yìyì","meaning; significance"],
+["价值","jiàzhí","value"],
+["目的","mùdì","purpose"],
+["动机","dòngjī","motive"],
+["原因","yuányīn","cause; reason"],
+["理由","lǐyóu","reason"],
+["关系","guānxì","relationship"],
+["联系","liánxì","connection"],
+["区别","qūbié","difference; distinguish"],
+["差异","chāyì","difference; variation"],
+["相似","xiāngsì","similar"],
+["矛盾","máodùn","contradiction"],
+["冲突","chōngtū","conflict"],
+["平衡","pínghéng","balance"],
+["协调","xiétiáo","coordination"],
+["一致","yízhì","consistent; unanimous"],
+["相反","xiāngfǎn","opposite"],
+["相对","xiāngduì","relative"],
+["绝对","juéduì","absolute"],
+["可能性","kěnéngxìng","possibility"],
+["概率","gàilǜ","probability"],
+["假设","jiǎshè","assumption; hypothesis"],
+["推测","tuīcè","speculate; infer"],
+["推理","tuīlǐ","reasoning"],
+["逻辑","luójí","logic"],
+["证实","zhèngshí","verify; confirm"],
+["证明","zhèngmíng","prove; proof"],
+["否定","fǒudìng","negate; deny"],
+["肯定","kěndìng","affirm; certain"],
+["概念","gàiniàn","concept"],
+["观点","guāndiǎn","viewpoint"],
+["结论","jiélùn","conclusion"],
+["毕竟","bìjìng","after all"],
+["既然","jìrán","since; now that"],
+["尽管","jǐnguǎn","although; despite"],
+["反而","fǎn'ér","instead; on the contrary"],
+["甚至","shènzhì","even"],
+["尤其","yóuqí","especially"],
+["至少","zhìshǎo","at least"],
+["至于","zhìyú","as for"],
+["此外","cǐwài","besides; in addition"],
+["然而","rán'ér","however"],
+["因此","yīncǐ","therefore"],
+["于是","yúshì","thereupon; so"],
+["否则","fǒuzé","otherwise"],
+["不妨","bùfáng","might as well"],
+["何必","hébì","why bother"],
+["未必","wèibì","not necessarily"],
+["难免","nánmiǎn","hard to avoid"],
+["未免","wèimiǎn","rather; somewhat too"],
+["索性","suǒxìng","simply; just"],
+["干脆","gāncuì","simply; outright"],
+["逐步","zhúbù","step by step"],
+["逐渐","zhújiàn","gradually"],
+["始终","shǐzhōng","throughout; always"],
+["一向","yíxiàng","consistently; always"],
+["从来","cónglái","always; ever"],
+["向来","xiànglái","always; traditionally"],
+["偶然","ǒurán","accidental; by chance"],
+["果然","guǒrán","as expected"],
+["居然","jūrán","unexpectedly"],
+["竟然","jìngrán","to one's surprise"],
+["难怪","nánguài","no wonder"],
+["何况","hékuàng","let alone; moreover"],
+["况且","kuàngqiě","besides; moreover"],
+["不但","búdàn","not only"],
+["不仅","bùjǐn","not only"],
+["反正","fǎnzhèng","anyway"],
+["总之","zǒngzhī","in short"],
+["换句话说","huàn jù huà shuō","in other words"],
+["说不定","shuōbudìng","perhaps; maybe"],
+["不得不","bùdébù","have to"],
+["恨不得","hènbude","wish one could"],
+["来得及","láidejí","there is still time"],
+["来不及","láibují","too late"],
+["看起来","kàn qǐlái","seem; look"],
+["说到底","shuō dàodǐ","when all is said and done"],
+["事实上","shìshí shàng","in fact"],
+["一般来说","yìbān lái shuō","generally speaking"],
+["换言之","huàn yán zhī","in other words"],
+["与此同时","yǔ cǐ tóngshí","meanwhile"],
+["总而言之","zǒng ér yán zhī","all in all"]];
+const T=[['Personality','性格与个人品质'],['Emotions','情绪与感受'],['Family and relationships','家庭与人际关系'],['Education','教育与学习'],['Work','工作与职业'],['Communication','沟通与语言'],['Society and culture','社会与文化'],['Health and medicine','健康与医学'],['Food and cooking','食物与烹饪'],['Travel and transport','旅行与交通'],['Nature and environment','自然与环境'],['Weather and geography','天气与地理'],['Business and finance','商业与金融'],['Technology and science','科技与科学'],['Politics and government','政治与政府'],['Actions','动作与活动'],['Describing and degree','描述与程度'],['Idioms','成语与常用表达'],['Abstract ideas and logic','抽象概念与逻辑'],['Advanced everyday words','进阶日常词汇']];
+const STEP=[0,1,3,7,14,30,60,120],KNOWN=4,KEY='zh1000';
+const $=i=>document.getElementById(i),on=(i,f,e='click')=>$(i).addEventListener(e,f);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const day=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
+const top=i=>Math.floor(i/50),shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const range=(a,b)=>Array.from({length:b-a},(_,i)=>a+i),plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f\s'’-]/g,'').toLowerCase();
+const PL=W.map(w=>plain(w[1]));
+
+// ---- progress: w[id]=[box, due day, saved at]; d[day]=[new, reviews]
+let S={w:{},d:{},set:{topic:'all',n:10,dir:'zh',auto:false,t:0},reset:0};
+
+function merge(o){ // newest record of each word wins
+  if((o.reset||0)>S.reset){S.reset=o.reset;S.d={};for(const k in S.w)if(S.w[k][2]<S.reset)delete S.w[k]}
+  for(const k in o.w||{}){const v=o.w[k];if(W[k]&&Array.isArray(v)&&v[2]>=S.reset&&(!S.w[k]||S.w[k][2]<v[2]))S.w[k]=[...v]}
+  if((o.reset||0)>=S.reset)for(const k in o.d||{}){const a=S.d[k]||[0,0],b=o.d[k];S.d[k]=[Math.max(a[0],b[0]),Math.max(a[1],b[1])]}
+  if(o.set&&(o.set.t||0)>S.set.t)S.set={...S.set,...o.set}}
+try{merge(JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
+const sync=t=>$('sync').textContent=t;sync('Progress is saved in this browser on this device. Back it up under Words.');
+try{navigator.storage?.persist?.()}catch{}
+
+// ---- example sentences, in word order: [Chinese, pinyin, English]
+let EX=[];const mark=i=>EX[i][0].replace(W[i][0],'<b>'+W[i][0]+'</b>');
+fetch('examples.json').then(r=>r.json()).then(a=>{EX=a;if(open)card();if($('dlg').open)builtin()}).catch(()=>{});
+function builtin(){const x=EX[di];$('own').hidden=!x;if(x)$('ownT').innerHTML=`<p class="zh" lang="zh-CN">${mark(di)}</p><p>${esc(x[1])}</p><p class="soft">${esc(x[2])}</p>`}
+
+// ---- speech: the device's Mandarin voice, if it has one
+let tm;
+const toast=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('toast').hidden=true,2600)};
+const voice=()=>{const v=(self.speechSynthesis?.getVoices()||[]).filter(v=>/^(zh|cmn)/i.test(v.lang)&&!/HK|yue|TW/i.test(v.lang));return v.find(x=>x.localService)||v[0]};
+try{speechSynthesis.getVoices()}catch{}
+function say(i,auto){speak(W[i][0],auto)}
+function speak(text,auto){const v=voice();if(v){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=.8;speechSynthesis.speak(u)}
+  else if(!auto)toast('No Mandarin voice is available on this device')}
+
+// ---- learn
+let Q=[],doneN=0,open=false,last=null,tab='learn';
+const today=()=>S.d[day()]||[0,0],due=()=>Object.keys(S.w).filter(k=>S.w[k][1]<=day()).map(Number).sort((a,b)=>S.w[a][1]-S.w[b][1]);
+const pool=t=>t==='all'?range(0,1000):t==='seen'?Object.keys(S.w).map(Number):range(t*50,t*50+50);
+const fresh=n=>pool(S.set.topic).filter(i=>!S.w[i]).slice(0,Math.max(0,n));
+function build(extra){Q=[...due(),...fresh(extra||S.set.n-today()[0])];doneN=0;open=false;last=null}
+const cells=s=>{const n=[...s].length,c=n===4?2:Math.min(n,3);return[c,Math.ceil(n/c)]};
+function squares(s){const[c,r]=cells(s),e=$('squares');e.style.gridTemplateColumns=`repeat(${c},1fr)`;e.style.width=`min(100%,${c*38/r}vh,${c*200}px,${c===1?55:100}%)`;
+  e.innerHTML=[...s].map(x=>`<span style="font-size:min(${70/c}vw,${28/r}vh,150px)">${x}</span>`).join('')}
+const ago=n=>n===1?'tomorrow':n<30?`in ${n} days`:`in ${Math.round(n/30)} month${n<45?'':'s'}`;
+function card(){const i=Q[0],has=i!=null;
+  for(const x of['squares','card'])$(x).hidden=!has;$('done').hidden=$('more').hidden=has;$('undo').hidden=!last;
+  $('count').textContent=has?`${Q.length} left`:'';$('prog').style.width=100*doneN/((doneN+Q.length)||1)+'%';
+  if(!has){const f=fresh(10).length;$('doneT').textContent=doneN?`${doneN} cards done`:'Nothing due today';
+    const nx=Math.min(...Object.values(S.w).map(v=>v[1]));$('doneP').textContent=isFinite(nx)?`Your next review is ${ago(Math.max(1,nx-day()))}.`:'';
+    $('extra').disabled=!f;$('extra').textContent=f?`Learn ${f} more words`:'Every word here is started';return stats()}
+  const[z,p,e]=W[i],zh=S.set.dir==='zh';squares(zh||open?z:'？'.repeat([...z].length));
+  $('answer').innerHTML=open?`<p class="py">${esc(p)}</p><p class="en">${esc(e)}</p>${EX[i]?`<div class="eg"><p class="zh" lang="zh-CN">${mark(i)}</p><p class="soft">${esc(EX[i][2])}</p></div>`:''}`:zh?`<p class="soft">${S.w[i]?'Review':'New word'}: ${T[top(i)][0]}</p>`:`<p class="py">${esc(e)}</p>`;
+  $('show').hidden=open;$('grades').hidden=!open;$('cSay').hidden=!zh&&!open;$('cMore').hidden=!open;
+  const b=S.w[i]?.[0]||0;$('gG').textContent=ago(STEP[Math.min(b+1,7)]);$('gE').textContent=ago(STEP[Math.min(b+3,7)]);stats()}
+function flip(){if(Q[0]==null||open)return;open=true;card();if(S.set.auto)say(Q[0],true);$('grades').children[1].focus({preventScroll:true})}
+function grade(g){const i=Q[0];if(i==null||!open)return;const t=day(),o=S.w[i];last={i,o,Q:[...Q],d:[...today()],doneN,t};
+  const b=g?Math.min((o?.[0]||0)+(g===2?3:1),7):0;S.w[i]=[b,t+STEP[b],Date.now()];S.d[t]=o?[today()[0],today()[1]+1]:[today()[0]+1,today()[1]];
+  Q.shift();if(g)doneN++;else Q.splice(Math.min(4,Q.length),0,i);open=false;save();card();$('show').focus({preventScroll:true})}
+on('undo',()=>{if(!last)return;const l=last;
+  S.w[l.i]=l.o?[l.o[0],l.o[1],Date.now()]:S.w[l.i];if(!l.o)S.w[l.i]=[0,l.t,Date.now()];
+  Q=l.Q;doneN=l.doneN;last=null;open=true;save();card()});
+on('show',flip);on('squares',flip);$('grades').addEventListener('click',e=>{const b=e.target.closest('button');if(b)grade(+b.dataset.g)});
+on('cSay',()=>say(Q[0]));on('cMore',()=>detail(Q[0]));on('extra',()=>{build(10);card()});
+addEventListener('keydown',e=>{if(tab!=='learn'||$('dlg').open||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+  if(!open&&e.key===' '){e.preventDefault();flip()}else if(open&&'123'.includes(e.key))grade(e.key-1)});
+function streak(){let n=0,d=day();if(!S.d[d])d--;while(S.d[d--])n++;return n}
+function stats(){const v=Object.values(S.w),k=v.filter(x=>x[0]>=KNOWN).length;
+  $('stats').innerHTML=[[v.length,'started'],[k,'known well'],[today()[0]+today()[1],'cards today'],[streak(),'day streak']].map(x=>`<div><b>${x[0]}</b>${x[1]}</div>`).join('')}
+const topicOpts=x=>x+T.map((t,i)=>`<option value="${i}">${t[0]}</option>`).join('');
+$('sTopic').innerHTML=topicOpts('<option value="all">All topics in order</option>');
+$('qTopic').innerHTML=$('wTopic').innerHTML=topicOpts('<option value="all">All 1,000 words</option><option value="seen">Words I have started</option>');
+function settings(){$('sTopic').value=S.set.topic;$('sNew').value=S.set.n;$('sDir').value=S.set.dir;$('sAuto').checked=S.set.auto}
+function setv(o,re){S.set={...S.set,...o,t:Date.now()};save();settings();if(re)build();card()}
+on('sTopic',e=>setv({topic:e.target.value},1),'change');on('sNew',e=>setv({n:+e.target.value},1),'change');
+on('sDir',e=>{open=false;setv({dir:e.target.value})},'change');on('sAuto',e=>setv({auto:e.target.checked}),'change');
+
+// ---- quiz: ten questions, wrong options from the same topic
+let q=null;
+function qStart(){let p=pool($('qTopic').value);if(p.length<4){$('qTopic').value='all';p=pool('all');toast('Learn a few words first. Using all words for now.')}
+  q={list:shuf(p).slice(0,10),n:0,ok:0,miss:[]};qAsk()}
+function qAsk(){$('qMiss').innerHTML='';$('qNext').hidden=true;const i=q.list[q.n],w=W[i];let k=$('qKind').value;
+  const sound=voice();if(k==='mix')k=['zh','en','py',...(sound?['au']:[])][Math.random()*(sound?4:3)|0];
+  const bad=[];for(const j of shuf(range(top(i)*50,top(i)*50+50)))if(bad.length<3&&![i,...bad].some(x=>W[x][0]===W[j][0]||W[x][2]===W[j][2]||PL[x]===PL[j]))bad.push(j);
+  q.i=i;q.k=k;q.o=shuf([i,...bad]);q.pick=null;
+  $('qN').textContent=`${q.n+1} of ${q.list.length}`;
+  $('qAsk').innerHTML=k==='zh'?`<p class="h" lang="zh-CN">${w[0]}</p>`:k==='en'?`<p class="t">${esc(w[2])}</p>`:k==='py'?`<p class="t">${esc(w[1])}</p>`:'<button id="qSay" style="min-width:160px;min-height:80px;font-size:20px">Play the word</button>';
+  $('qSay')?.addEventListener('click',()=>say(i));if(k==='au'&&q.n)say(i,true);qDraw()}
+function qDraw(){const p=q.pick!=null;$('qOpts').innerHTML=q.o.map(j=>`<button data-i="${j}" ${p?'disabled style="opacity:1"':''} class="${p?j===q.i?'ok':j===q.pick?'no':'':''}">${q.k==='zh'?esc(W[j][2]):`<span class="z" lang="zh-CN">${W[j][0]}</span>`}${p&&(j===q.i||j===q.pick)?`<small>${esc(q.k==='zh'?W[j][0]+' '+W[j][1]:W[j][1]+', '+W[j][2])}</small>`:''}</button>`).join('')}
+$('qOpts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||q.pick!=null)return;q.pick=+b.dataset.i;
+  if(q.pick===q.i)q.ok++;else{q.miss.push(q.i);const s=S.w[q.i];if(s){S.w[q.i]=[Math.min(s[0],1),day(),Date.now()];save();if(!Q.includes(q.i)){Q.push(q.i);card()}}}
+  qDraw();$('qNext').hidden=false;$('qNext').textContent=q.n+1<q.list.length?'Next':'See score';$('qNext').focus({preventScroll:true})});
+on('qNext',()=>{if(q.n>=q.list.length)return qStart();if(++q.n<q.list.length)return qAsk();
+  $('qN').textContent='';$('qOpts').innerHTML='';$('qAsk').innerHTML=`<div><p class="big" style="font-size:52px">${q.ok} of ${q.list.length}</p><p>${q.miss.length?'Look over the ones you missed.':'Every one correct.'}</p></div>`;
+  $('qMiss').innerHTML=q.miss.map(i=>`<button data-i="${i}"><span class="zh">${W[i][0]}</span><span>${esc(W[i][1])}, ${esc(W[i][2])}</span></button>`).join('');$('qNext').textContent='New quiz'});
+$('qMiss').addEventListener('click',e=>{const b=e.target.closest('button');if(b)detail(+b.dataset.i)});
+on('qTopic',qStart,'change');on('qKind',qStart,'change');
+
+// ---- write: stroke by stroke
+const shards={};let wr=null,wi=null,wc=0,slips=0,run=0;
+const shard=t=>shards[t]??=fetch(`strokes/t${t}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>new Map(a.map(x=>[x.c,x]))).catch(e=>{delete shards[t];throw e});
+function wWord(i){wi=i??shuf(pool($('wTopic').value))[0]??0;wc=slips=0;$('wPy').textContent=W[wi][1];$('wEn').textContent=W[wi][2];wChar()}
+function wBoxes(done){$('wChars').innerHTML=[...W[wi][0]].map((c,k)=>`<span class="${k===wc&&!done?'on':''}">${k<wc||done||$('wOut').checked?c:''}</span>`).join('')}
+async function wChar(){const me=++run,c=[...W[wi][0]][wc];wBoxes();$('pad').innerHTML='';wr=null;$('wMsg').textContent='Loading strokes…';let data;
+  try{data=(await shard(top(wi))).get(c)}catch{if(me===run)$('wMsg').textContent='The strokes did not load. Tap Start over to try again.';return}
+  if(me!==run)return;if(!self.HanziWriter||!data){$('wMsg').textContent='Writing practice could not load. Reopen the page to try again.';return}
+  const n=Math.round($('pad').clientWidth)||300;
+  wr=HanziWriter.create('pad',c,{width:n,height:n,padding:n*.07,charDataLoader:()=>data,showCharacter:false,showOutline:$('wOut').checked,strokeColor:'#21110e',outlineColor:'#ead7d2',drawingColor:'#1a45bd',highlightColor:'#c3231b',drawingWidth:n/22,strokeAnimationSpeed:1.3,delayBetweenStrokes:220,showHintAfterMisses:2});
+  wQuiz(me,data.strokes.length)}
+function wQuiz(me,n){$('wMsg').textContent=`Draw the character, ${n} stroke${n>1?'s':''}.`;
+  wr.quiz({onMistake:()=>{if(me===run){slips++;$('wMsg').textContent='Not that stroke. Try again.'}},onCorrectStroke:d=>{if(me===run&&d.strokesRemaining)$('wMsg').textContent=`${d.strokesRemaining} to go`},
+  onComplete:()=>{if(me!==run)return;const more=wc+1<[...W[wi][0]].length;if(more){$('wMsg').textContent='Good. Next character.';setTimeout(()=>{if(me===run){wc++;wChar()}},800)}
+    else{wBoxes(true);$('wMsg').textContent=slips?`Finished with ${slips} slip${slips>1?'s':''}.`:'Finished with no slips.'}}})}
+on('wShow',async()=>{if(!wr)return;const me=run,w=wr;w.cancelQuiz();$('wMsg').textContent='Watch the order.';await w.animateCharacter();if(me===run)setTimeout(()=>me===run&&wChar(),700)});
+on('wAgain',()=>{wc=slips=0;wChar()});on('wNext',()=>wWord());on('wSay',()=>say(wi));on('wOut',()=>wChar(),'change');on('wTopic',()=>wWord(),'change');
+
+// ---- words
+let topic=null;
+const stat=i=>{const s=S.w[i];return s?s[0]>=KNOWN?'<span class="st k">Known</span>':'<span class="st">Learning</span>':'<span class="st"></span>'};
+function words(){const s=$('search').value.trim(),p=plain(s),l=s.toLowerCase();let ids=null;
+  if(s)ids=range(0,1000).filter(i=>W[i][0].includes(s)||(p&&PL[i].includes(p))||W[i][2].toLowerCase().includes(l));else if(topic!=null)ids=pool(topic);
+  $('topics').hidden=!!ids;$('lhead').hidden=!ids;$('lStudy').hidden=!!s;
+  if(!ids){$('list').innerHTML='';$('topics').innerHTML=T.map((t,i)=>{const n=pool(i).filter(k=>S.w[k]).length;return`<button data-i="${i}"><span class="row sp" style="flex-wrap:nowrap"><span><b>${t[0]}</b> <span class="z">${t[1]}</span></span><span class="soft" style="white-space:nowrap">${n} of 50</span></span><span class="bar"><i style="width:${n*2}%"></i></span></button>`}).join('');return}
+  $('lT').textContent=s?`${ids.length} match${ids.length===1?'':'es'}${ids.length>60?', showing 60':''}`:T[topic][0];
+  $('list').innerHTML=ids.slice(0,60).map(i=>`<button data-i="${i}"><span class="z" lang="zh-CN">${W[i][0]}</span><span>${esc(W[i][2])}<small>${esc(W[i][1])}</small></span>${stat(i)}</button>`).join('')}
+on('search',words,'input');$('topics').addEventListener('click',e=>{const b=e.target.closest('button');if(b){topic=+b.dataset.i;words();scrollTo(0,0)}});
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(b)detail(+b.dataset.i)});
+on('lBack',()=>{topic=null;$('search').value='';words()});on('lStudy',()=>{setv({topic:String(topic)},1);if(!fresh(1).length)toast('Every word in this topic is started');else if(today()[0]>=S.set.n){build(10);card()}go('learn')});
+on('reset',()=>{$('reset').hidden=true;$('resetQ').hidden=false});on('resetN',()=>{$('reset').hidden=false;$('resetQ').hidden=true});
+on('resetY',()=>{S={...S,w:{},d:{},reset:Date.now()};save();$('reset').hidden=false;$('resetQ').hidden=true;build();card();words();toast('Progress erased')});
+
+// ---- word details
+let di=null;
+function detail(i){di=i;const s=S.w[i];$('dH').textContent=W[i][0];$('dPy').textContent=W[i][1];$('dEn').textContent=W[i][2];
+  $('dSt').textContent=T[top(i)][0];$('dK').textContent=s&&s[0]>=KNOWN?'Study this again':'I know this';builtin();if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
+on('ownSay',()=>speak(EX[di][0]));on('dX',()=>$('dlg').close());on('dlg',e=>{if(e.target===$('dlg'))$('dlg').close()});on('dSay',()=>say(di));
+on('dW',()=>{$('dlg').close();go('write',di)});
+on('dK',()=>{const k=S.w[di]?.[0]>=KNOWN;S.w[di]=k?[0,day(),Date.now()]:[5,day()+STEP[5],Date.now()];save();
+  if(!k)Q=Q.filter(x=>x!==di);else if(!Q.includes(di))Q.push(di);last=null;open=false;card();if(tab==='words')words();$('dlg').close();toast(k?'Back in your reviews':'Marked as known')});
+// ---- sections
+function go(t,i){tab=t;for(const x of['learn','quiz','write','words'])$(x).hidden=x!==t;
+  document.querySelectorAll('nav button').forEach(b=>b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  if(location.hash.slice(1)!==t)history.replaceState(null,'','#'+t);
+  if(t==='quiz'&&!q)qStart();if(t==='write'&&(i!=null||wi==null))wWord(i);if(t==='words')words();if(t==='learn')card();scrollTo(0,0)}
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==tab&&['learn','quiz','write','words'].includes(h))go(h)});
+// ---- backup: a file the learner keeps, merged back in on restore
+on('bSave',()=>{const a=document.createElement('a'),d=new Date();a.href=URL.createObjectURL(new Blob([JSON.stringify({app:KEY,...S})],{type:'application/json'}));
+  a.download=`chinese-1000-backup-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)});
+on('bLoad',()=>$('bFile').click());
+on('bFile',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const o=JSON.parse(await f.text());if(o.app!==KEY||typeof o.w!=='object')throw 0;
+    const num=(a,n)=>Array.isArray(a)&&a.length===n&&a.every(Number.isFinite),keep=(x,n)=>Object.fromEntries(Object.entries(x||{}).filter(([k,v])=>/^\d+$/.test(k)&&num(v,n)));
+    // a restore after a reset should bring the words back
+    merge({w:Object.fromEntries(Object.entries(keep(o.w,3)).filter(([,v])=>v[0]>=0&&v[0]<=7).map(([k,v])=>[k,[v[0],v[1],Math.max(v[2],S.reset)]])),d:keep(o.d,2),reset:S.reset});
+    save();build();card();words();toast(`Restored. ${Object.keys(S.w).length} words started`)}
+  catch{toast('That file is not a backup from this app')}},'change');
+
+settings();build();{const h=location.hash.slice(1);go(['learn','quiz','write','words'].includes(h)?h:'learn')}
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}</script></body></html>
