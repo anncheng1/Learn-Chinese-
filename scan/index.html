@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>My Chinese</title>
+<meta name="description" content="Photograph Chinese signs, menus and books, tap any word to understand it, and keep the words you want to learn.">
+<link rel="icon" href="../icons/icon-192.png"><link rel="apple-touch-icon" href="../icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="My Chinese">
+<meta name="theme-color" content="#c3231b">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/lxgwwenkai-regular.css" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;700&display=swap" crossorigin>
+<style>
+/* Same red lacquer, practice-paper white and porcelain blue as the 1,000 words app. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0d0b);--ink:light-dark(#21110e,#f8ebe6);--soft:light-dark(#6d5550,#c9aca4);--line:light-dark(#ecd9d4,#472a25);--red:light-dark(#c3231b,#8f1a14);--redtx:light-dark(#b01d16,#ff9a8c);--blue:light-dark(#1a45bd,#9db8ff);--onblue:light-dark(#fff,#0d1a40);--tint:light-dark(#fdf0ed,#2d1714);
+--kai:"LXGW WenKai","Kaiti SC",STKaiti,KaiTi,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;overflow-x:clip;padding-bottom:92px}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.2}h2{font-size:19px}[hidden]{display:none!important}
+button,select,input,textarea{font:inherit;color:inherit}
+button,.btn{cursor:pointer;min-height:44px;border:0;border-radius:10px;padding:8px 16px;background:var(--tint);touch-action:manipulation;color:inherit;text-decoration:none;display:inline-grid;place-items:center;text-align:center}
+button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.pri{background:var(--blue);color:var(--onblue);font-weight:700}.wide{width:100%;min-height:56px}
+input[type=text],input[type=search],textarea,.field{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;min-height:48px;font-size:16px}
+.wrap{max-width:760px;margin:auto;padding-inline:16px}.pad{padding-block:16px;display:grid;gap:14px}
+.stage{background:var(--red);color:#fff;padding-block:14px 20px}.stage :focus-visible{outline-color:#fff}
+.stage h1{font-size:20px}.stage .field{background:#fff;color:#21110e;border:0}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.sp{justify-content:space-between}.soft{color:var(--soft)}.sm{font-size:14px}
+.zh{font-family:var(--kai)}.hot{color:var(--redtx)}
+.bar{height:8px;border-radius:4px;background:#0003;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#fff}
+nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;max-width:150px;background:none;gap:1px;padding:4px;font-size:14px;color:var(--soft);line-height:1.2}nav b{font:22px/1.2 var(--kai)}nav [aria-current=page]{color:var(--redtx);font-weight:700;background:var(--tint)}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding-block:8px}
+.item .open{background:none;padding:4px 0;border-radius:0;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px;text-align:start;place-items:center stretch;line-height:1.3}
+.item .open .zh{font-size:25px;line-height:1.25}.item small{display:block;font-size:14px;color:var(--soft)}
+.text{font:27px/1.75 var(--kai);overflow-wrap:anywhere}
+.text button{all:unset;cursor:pointer;border-radius:6px;padding:2px 1px;box-shadow:inset 0 -2px var(--line);margin-inline-end:4px}.text button:focus-visible{outline:3px solid var(--blue)}
+.text .in{box-shadow:inset 0 -3px var(--blue)}.text .on{background:var(--tint);color:var(--redtx)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#home .stage{padding-bottom:26px}#home .hi{font:40px/1.15 var(--kai);margin-top:14px}
+#pic{display:block;width:100%;max-width:420px;margin:18px auto 0}
+#menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#menu button{min-height:112px;padding:14px;place-items:start;align-content:space-between;text-align:start}
+#menu b{font-size:17px;display:block;line-height:1.25}#menu i{font:34px/1 var(--kai);color:var(--redtx)}
+#menu .pri i{color:inherit}#menu .pri span{font-weight:400}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.nums b{display:block;font-size:30px;line-height:1.1}.nums div{font-size:14px;color:var(--soft)}.nums b{color:var(--ink)}
+</style>
+<main id="home">
+ <section class="stage"><div class="wrap">
+  <div class="row sp"><h1>My Chinese</h1><a class="btn" style="background:#0003" href="../">1,000 words</a></div>
+  <p class="hi" lang="zh-CN">你好！</p><p>Your personal Chinese learning companion</p>
+  <svg id="pic" viewBox="0 0 420 190" role="img" aria-label="A phone reading the word for smoking on a no smoking sign">
+   <rect x="40" y="16" width="250" height="150" rx="8" fill="#fffdfb"/><rect x="50" y="26" width="230" height="130" rx="4" fill="none" stroke="#c3231b" stroke-width="3"/>
+   <circle cx="165" cy="66" r="26" fill="none" stroke="#c3231b" stroke-width="6"/><path d="M148 70h28v7h-28zM179 70h5v7h-5zM180 64q-3-6 1-10" fill="#21110e" stroke="#21110e" stroke-width="1"/><path d="M147 48l36 36" stroke="#c3231b" stroke-width="6"/>
+   <text x="165" y="140" text-anchor="middle" font-size="36" font-family="LXGW WenKai,Kaiti SC,STKaiti,KaiTi,serif" fill="#21110e">请勿吸烟</text>
+   <rect x="162" y="104" width="78" height="46" rx="6" fill="#1a45bd" fill-opacity=".14" stroke="#1a45bd" stroke-width="3"/>
+   <path d="M240 127h34" stroke="#fff" stroke-width="3"/><rect x="270" y="78" width="136" height="98" rx="12" fill="#1a45bd"/>
+   <g fill="#fff" font-family="Outfit,system-ui,sans-serif"><text x="286" y="112" font-size="28" font-family="LXGW WenKai,Kaiti SC,STKaiti,KaiTi,serif">吸烟</text><text x="286" y="138" font-size="18">xī yān</text><text x="286" y="162" font-size="18">to smoke</text></g>
+  </svg>
+ </div></section>
+ <div class="wrap pad"><div id="menu"><button class="pri" data-go="scan"><i>扫</i><span><b>Scan Chinese</b>Capture new words</span></button><button data-go="words"><i>词</i><span><b>My vocabulary</b>Saved words</span></button><button data-go="review"><i>复</i><span><b>Review</b>Daily practice</span></button><button data-go="stats"><i>进</i><span><b>My progress</b>Learning statistics</span></button></div>
+  <div class="nums" id="hNums"></div></div>
+</main>
+
+<style>
+#shot{position:relative;margin:12px auto 0;width:fit-content;max-width:100%}#shot canvas{display:block;max-width:100%;max-height:38vh;border-radius:6px}#shot svg{position:absolute;inset:0;width:100%;height:100%}
+#shot polygon{fill:#1a45bd22;stroke:#fff;stroke-width:3;vector-effect:non-scaling-stroke}
+#start{display:grid;gap:10px;margin-top:14px}#start .pri{background:#fff;color:#a51a13}#start button:not(.pri){background:#0003}
+</style>
+<main id="scan" hidden>
+ <section class="stage"><div class="wrap">
+  <div class="row sp"><h1>Scan</h1><button id="again" style="background:#0003" hidden>New scan</button></div>
+  <div id="start"><button class="pri wide" id="bCam">Take a photo</button><button class="wide" id="bPic">Choose a picture</button></div>
+  <div id="shot" hidden></div>
+  <div id="work" hidden style="margin-top:14px"><p id="workT" role="status" style="margin-bottom:8px"></p><div class="bar" id="workB"><i></i></div></div>
+ </div></section>
+ <input type="file" id="fCam" accept="image/*" capture="environment" hidden><input type="file" id="fPic" accept="image/*" hidden>
+ <div class="wrap pad" id="typed"><label for="paste"><b>Or type or paste Chinese</b></label><textarea id="paste" class="zh" lang="zh-CN" rows="3" style="font-size:20px"></textarea><button id="bText">Find the words</button>
+  <p class="soft sm">Your photos are read on this device and are not uploaded. The first scan downloads the text reader (about 35 MB, so use Wi-Fi if you can). After that it works offline.</p></div>
+ <div class="wrap pad" id="found" hidden>
+  <section style="display:grid;gap:8px"><div class="row sp"><h2>Detected text</h2><button id="bFix">Correct the text</button></div>
+   <div id="fix" hidden style="gap:8px"><textarea id="fixT" class="zh" lang="zh-CN" rows="5" style="font-size:20px"></textarea><button class="pri" id="fixOk">Use this text</button></div>
+   <p class="soft sm" id="tapHint">Tap any word to see what it means.</p><div id="text" class="text" lang="zh-CN"></div>
+   <a id="gt" class="sm" target="_blank" rel="noopener" style="color:var(--blue)">Translate the whole text in Google Translate</a></section>
+  <section id="useful"><div class="row sp"><h2>Words worth learning</h2><label class="row sm">Save under <select id="cat" class="field" style="width:auto"></select></label></div><div id="uList"></div><button id="uAll" style="width:100%;margin-top:10px" hidden></button></section>
+ </div>
+</main>
+
+<main id="words" hidden>
+ <section class="stage"><div class="wrap" style="display:grid;gap:10px"><h1>My vocabulary</h1><input type="search" class="field" id="q" placeholder="Search Chinese, pinyin or English" aria-label="Search my words" autocomplete="off">
+  <div class="row"><select id="fCat" class="field" style="flex:1;width:auto" aria-label="Category"></select><select id="fSort" class="field" style="flex:1;width:auto" aria-label="Order"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="py">Pinyin A to Z</option><option value="due">Due soonest</option></select></div></div></section>
+ <div class="wrap pad"><div id="wList"></div>
+  <section id="exp" style="display:grid;gap:10px"><h2>Export to Excel</h2><p class="soft sm">Choose your vocabulary workbook and you get a copy with a “My scanned words” sheet added. Your original file isn’t changed.</p>
+   <div class="row"><button class="pri" id="xAdd">Add to my workbook</button><button id="xNew">New Excel file</button></div><p id="xMsg" class="sm" role="status"></p><input type="file" id="xFile" accept=".xlsx" hidden></section>
+  <section style="display:grid;gap:10px"><h2>Backup</h2><p class="soft sm">Your words are saved only in this browser. Keep a backup, or use one to move to another phone.</p><div class="row"><button id="bkSave">Save a backup</button><button id="bkLoad">Restore a backup</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div></section>
+  <p class="soft sm">Dictionary: CC-CEDICT (CC BY-SA 4.0). Example sentences: Tatoeba (CC BY 2.0 FR). Text recognition: PaddleOCR.</p></div>
+</main>
+
+<style>
+#rCard{text-align:center;min-height:230px;display:grid;align-content:center;justify-items:center;gap:8px;padding-block:14px}#rCard .big{font:clamp(48px,17vw,92px)/1.12 var(--kai)}#rCard .mid{font-size:28px;line-height:1.25;font-weight:500}
+#rCard img{max-width:min(100%,300px);max-height:110px;border-radius:6px}
+.grades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.grades button{font-weight:700;line-height:1.25;padding:9px 4px}.grades small{display:block;font-weight:400;font-size:14px}
+.opts{display:grid;gap:10px}.opts button{min-height:58px;font-size:18px;border:2px solid transparent;place-items:center start;text-align:start}.opts .zh{font-size:28px;line-height:1.2}.opts .ok{border-color:var(--blue);font-weight:700;opacity:1}.opts .no{border-color:var(--redtx);text-decoration:line-through;opacity:1}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#0003;border-radius:12px;padding:4px;margin-top:10px}.seg button{background:none}.seg [aria-pressed=true]{background:#fff;color:#21110e;font-weight:700}
+</style>
+<main id="review" hidden>
+ <section class="stage"><div class="wrap"><div class="row sp"><h1>Review</h1><span id="rN"></span></div><div class="seg"><button data-m="cards">Flashcards</button><button data-m="quiz">Quiz</button></div><div id="rCard" aria-live="polite"></div></div></section>
+ <div class="wrap pad" id="rBody"></div>
+</main>
+
+<style>#days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:4px;align-items:end;height:120px;margin-top:10px}#days div{display:grid;align-content:end;height:100%;text-align:center;font-size:13px;color:var(--soft)}#days i{display:block;background:var(--blue);border-radius:3px 3px 0 0}
+#byCat div{display:grid;grid-template-columns:110px minmax(0,1fr) 36px;gap:10px;align-items:center;padding-block:5px}#byCat i{display:block;height:12px;border-radius:3px;background:var(--redtx)}</style>
+<main id="stats" hidden>
+ <section class="stage"><div class="wrap"><h1>My progress</h1></div></section>
+ <div class="wrap pad"><div class="nums" id="sNums"></div><section><h2>Answers in the last 14 days</h2><div id="days"></div></section><section><h2>Where your words came from</h2><div id="byCat" style="margin-top:8px"></div></section></div>
+</main>
+
+<style>
+dialog{border:0;padding:0;width:min(100%,620px);max-width:100%;max-height:92dvh;margin:auto auto 0;border-radius:16px 16px 0 0;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#1c0d0b99}@media(min-width:700px){dialog{margin:auto;border-radius:16px}}
+#dTop{background:var(--red);color:#fff;padding:12px 16px 18px;text-align:center}#dTop button{background:#0003}#dTop .h{font:clamp(44px,14vw,72px)/1.15 var(--kai)}#dTop .py{font-size:24px;line-height:1.2}
+#dB{padding:16px;display:grid;gap:16px}#dB h3{font-size:16px;margin-bottom:6px}#dB ol{margin:0;padding-inline-start:22px;font-size:18px}
+#dMem{display:flex;gap:14px;align-items:center;flex-wrap:wrap}#dMem img{max-width:min(100%,260px);max-height:120px;border-radius:8px}#dMem span{font-size:64px;line-height:1}
+.bk{display:flex;flex-wrap:wrap;gap:6px}.bk button{padding:6px 10px;line-height:1.2;max-width:160px}.bk b{font:26px/1.15 var(--kai)}.bk small{font-size:14px}
+#toast{position:fixed;inset:auto 16px 96px;margin:auto;width:fit-content;max-width:90vw;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:9}
+</style>
+<dialog id="dlg" aria-labelledby="dH"><div id="dTop"><div class="row sp"><button id="dSay">Listen</button><button id="dX">Close</button></div><p class="h" id="dH" lang="zh-CN"></p><p class="py" id="dPy"></p><p id="dTr" class="sm"></p></div>
+ <div id="dB"><button id="dSave" class="pri wide"></button><p id="dIn" class="sm soft" hidden></p><section><h3>Meaning</h3><ol id="dEn"></ol><p id="dAlt" class="sm soft" style="margin-top:6px"></p></section>
+  <section id="dSeen"><h3>Where you saw it</h3><div id="dSrc" class="text" style="font-size:22px" lang="zh-CN"></div></section>
+  <section id="dEg"><h3>Example</h3><div id="dEz" class="text" style="font-size:22px" lang="zh-CN"></div><p id="dEe" class="soft"></p><button id="dES" style="margin-top:8px">Listen to the sentence</button></section>
+  <section id="dMemS"><h3>Picture</h3><div id="dMem"></div></section>
+  <section id="dBk"><h3>Built from</h3><div class="bk"></div></section>
+  <section id="dMore"><h3>Other words here</h3><div class="bk"></div></section>
+  <section id="dMine" style="display:grid;gap:10px"><label>My memory note<textarea id="dNote" rows="2" placeholder="Something that helps you remember it"></textarea></label><label>Category <select id="dCat" class="field"></select></label><div class="row"><button id="dPic">Use my own picture</button><button id="dDel">Remove this word</button><span id="dDelQ" class="row" hidden><span>Remove it and its progress?</span><button id="dDelY">Remove</button><button id="dDelN">Keep</button></span></div><input type="file" id="dFile" accept="image/*" hidden></section>
+</div></dialog>
+<div id="toast" role="status" hidden></div>
+<nav aria-label="Sections"><button data-go="home"><b>家</b>Home</button><button data-go="scan"><b>扫</b>Scan</button><button data-go="words"><b>词</b>Words</button><button data-go="review"><b>复</b>Review</button></nav>
+
+<script src="../links.js"></script>
+<script src="app.js"></script>
+</body></html>
