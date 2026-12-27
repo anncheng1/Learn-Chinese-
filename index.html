@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Chinese 1000 words</title>
-<meta name="description" content="Learn 1,000 intermediate Chinese words with flashcards, quizzes, stroke-by-stroke writing and example sentences.">
+<meta name="description" content="Learn 1,000 intermediate Chinese words with flashcards, quizzes, opposites, word building, stroke-by-stroke writing and example sentences.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -39,12 +39,19 @@ background:linear-gradient(#e9a59d,#e9a59d) 50% 0/1px 100% no-repeat,linear-grad
 nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
 nav button{flex:1;max-width:150px;background:none;display:grid;justify-items:center;gap:1px;padding:4px;font-size:14px;color:var(--soft);line-height:1.2}
 nav b{font:22px/1.2 var(--kai)}nav button[aria-current=page]{color:var(--redtx);font-weight:700;background:var(--tint)}
+/* a word taken apart: one tile per character, tap for its family */
+.bk{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch}.bk button{display:grid;justify-items:center;align-content:start;gap:1px;padding:6px 10px;max-width:150px;line-height:1.2;text-align:center}
+.bk b{font:26px/1.15 var(--kai)}.bk small{font-size:14px}.bk .chg{box-shadow:inset 0 -3px var(--redtx)}.bk .chg b{color:var(--redtx)}
+.opp{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;justify-content:center;background:none;width:100%}.opp b{font:22px/1.3 var(--kai)}.opp span{color:var(--soft)}
+.rows button{width:100%;background:none;border-radius:0;border-bottom:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:12px;align-items:center;text-align:start;line-height:1.3}
+.rows .z{font:24px/1.25 var(--kai)}.rows small{font-size:14px;color:var(--soft);display:block}.hot{color:var(--redtx)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 
 <style>
 #card{padding-block:18px;text-align:center}
 #answer{min-height:96px;display:grid;align-content:center;gap:4px}
+#answer .bk{justify-content:center;margin-top:8px}
 .eg{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}.zh b{color:var(--redtx);font-weight:400}
 #grades{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
 #grades button{display:grid;padding:9px 4px;font-weight:700;line-height:1.25}#grades small{font-weight:400;font-size:14px}
@@ -90,15 +97,19 @@ input[type=checkbox]{width:24px;height:24px;accent-color:var(--blue)}
 #qOpts button{min-height:58px;font-size:18px;text-align:start;border:2px solid transparent}#qOpts .z{font:28px/1.2 var(--kai)}
 #qOpts .ok{border-color:var(--blue);font-weight:700}#qOpts .no{border-color:var(--redtx);text-decoration:line-through}
 #qOpts small{font-size:15px;color:var(--soft);font-weight:400;font-family:Outfit,sans-serif;margin-inline-start:8px}
+#qAsk .clue{font-size:18px;margin-top:8px}#qAsk .sq{width:min(100%,calc(var(--n)*84px));grid-template-columns:repeat(var(--n),1fr)}#qAsk .sq button{all:unset;cursor:pointer;position:absolute;inset:0;display:grid;place-items:center;font:52px/1 var(--kai)}
+#qAsk .sq button:focus-visible{outline:3px solid var(--blue)}
+#qOpts .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:10px}#qOpts .tiles button{font:34px/1.2 var(--kai);text-align:center;min-height:68px;padding:4px}
+#qWhy{padding-top:16px;display:grid;gap:10px}#qWhy:empty{display:none}
 #qMiss button{width:100%;display:flex;gap:12px;align-items:baseline;text-align:start;margin-top:8px}
 </style>
 <main id="quiz" hidden>
  <section class="stage"><div class="wrap">
   <div class="row sp"><h1 style="font-size:20px">Quiz</h1><span id="qN"></span></div>
-  <div class="row" style="margin-top:10px"><select id="qTopic" aria-label="Quiz words"></select><select id="qKind" aria-label="Question type"><option value="mix">Mixed questions</option><option value="zh">Chinese to English</option><option value="en">English to Chinese</option><option value="py">Pinyin to Chinese</option><option value="au">Listening</option></select></div>
+  <div class="row" style="margin-top:10px"><select id="qTopic" aria-label="Quiz words"></select><select id="qKind" aria-label="Question type"><option value="mix">Mixed questions</option><option value="zh">Chinese to English</option><option value="en">English to Chinese</option><option value="py">Pinyin to Chinese</option><option value="op">Opposites</option><option value="bu">Build the word</option><option value="au">Listening</option></select></div>
   <div id="qAsk"></div>
  </div></section>
- <div class="wrap"><div id="qOpts"></div><button id="qNext" class="pri" style="width:100%;min-height:56px" hidden>Next</button><div id="qMiss"></div></div>
+ <div class="wrap"><div id="qOpts"></div><button id="qNext" class="pri" style="width:100%;min-height:56px" hidden>Next</button><div id="qWhy"></div><div id="qMiss"></div></div>
 </main>
 
 <style>
@@ -118,6 +129,25 @@ input[type=checkbox]{width:24px;height:24px;accent-color:var(--blue)}
   <div class="row tools" style="margin-top:0"><button id="wShow">Show strokes</button><button id="wAgain">Start over</button><button id="wSay">Listen</button><button id="wNext" class="pri">Next word</button></div>
   <label class="row" style="justify-content:center;margin-top:12px"><input type="checkbox" id="wOut" checked> Show a faint outline to trace</label>
  </div>
+</main>
+
+<style>
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#0003;border-radius:12px;padding:4px;margin-top:10px}.stage .seg button{background:none}.stage .seg [aria-pressed=true]{background:#fff;color:#21110e;font-weight:700}
+#kBody h2{font-size:19px;margin:22px 0 2px}#kBody h2+p{margin-bottom:6px}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);align-items:stretch;border-bottom:1px solid var(--line)}.pr i{font-style:normal;color:var(--soft);display:grid;place-items:center}
+.pr button{background:none;border-radius:0;padding:10px 2px;text-align:start;line-height:1.3;display:grid;align-content:start}.pr b{font:26px/1.25 var(--kai)}.pr small{font-size:14px;color:var(--soft)}
+.pr .hid{background:var(--tint);border-radius:10px;margin-block:8px;place-content:center;text-align:center;color:var(--soft)}
+#kTiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px;margin-top:12px}#kTiles button{display:grid;justify-items:center;align-content:start;gap:2px;padding:10px 6px;line-height:1.25;text-align:center}
+#kTiles b{font:36px/1.15 var(--kai)}#kTiles small{font-size:14px;color:var(--soft)}
+</style>
+<main id="link" hidden>
+ <section class="stage"><div class="wrap">
+  <div class="row sp"><h1 style="font-size:20px">Links</h1><select id="kTopic" aria-label="Topic"></select></div>
+  <div class="seg"><button data-k="op">Opposites</button><button data-k="bu">Word building</button></div>
+ </div></section>
+ <div class="wrap" style="padding-block:14px"><button id="kGo" class="pri" style="width:100%;min-height:56px"></button>
+  <label class="row" id="kHideL" style="margin-top:12px;flex-wrap:nowrap"><input type="checkbox" id="kHide" style="flex:none"> Cover the second word and test yourself</label>
+  <div id="kBody"></div></div>
 </main>
 
 <style>
@@ -143,20 +173,25 @@ input[type=checkbox]{width:24px;height:24px;accent-color:var(--blue)}
 <style>
 dialog{border:0;padding:0;width:min(100%,620px);max-width:100%;max-height:92dvh;margin:auto auto 0;border-radius:16px 16px 0 0;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:#1c0d0b99}@media(min-width:700px){dialog{margin:auto;border-radius:16px}}
-#dTop{background:var(--red);color:#fff;padding:12px 16px 20px;text-align:center}#dTop .h{font:clamp(40px,13vw,68px)/1.15 var(--kai);margin-top:4px}
-#dTop button{background:#0003;color:#fff}
-#dB{padding:16px;display:grid;gap:14px}#dB h3{font-size:17px}
+.top{background:var(--red);color:#fff;padding:12px 16px 20px;text-align:center}.top .h{font:clamp(40px,13vw,68px)/1.15 var(--kai);margin-top:4px}
+.top button{background:#0003;color:#fff}
+.dB{padding:16px;display:grid;gap:14px}.dB h3{font-size:17px}
 .zh{font:22px/1.45 var(--kai)}
 #toast{position:fixed;inset:auto 16px 92px;margin:auto;width:fit-content;max-width:90vw;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:9}
 </style>
-<dialog id="dlg" aria-labelledby="dH"><div id="dTop"><div class="row sp"><span id="dSt"></span><button id="dX">Close</button></div><p class="h" id="dH" lang="zh-CN"></p><p class="py" id="dPy"></p><p class="en" id="dEn"></p></div>
- <div id="dB"><div class="row"><button id="dSay">Listen</button><button id="dW">Practise writing</button><button id="dK"></button></div>
+<dialog id="dlg" aria-labelledby="dH"><div class="top"><div class="row sp"><span id="dSt"></span><button id="dX">Close</button></div><p class="h" id="dH" lang="zh-CN"></p><p class="py" id="dPy"></p><p class="en" id="dEn"></p></div>
+ <div class="dB"><div class="row"><button id="dSay">Listen</button><button id="dW">Practise writing</button><button id="dK"></button></div>
+  <section id="dBuild" hidden style="display:grid;gap:8px"><h3>Built from</h3><div class="bk"></div></section>
+  <section id="dPair" hidden><h3>Opposites and pairs</h3><div class="rows"></div></section>
   <section id="own" hidden style="display:grid;gap:8px"><h3>In a sentence</h3><div id="ownT"></div><div><button id="ownSay">Listen to the sentence</button></div></section>
 </div></dialog>
+<dialog id="cdl" aria-labelledby="cH"><div class="top"><div class="row sp"><button id="cSnd">Listen</button><button id="cX">Close</button></div><p class="h" id="cH" lang="zh-CN"></p><p class="py" id="cPy"></p><p class="en" id="cEn"></p></div>
+ <div class="dB"><p id="cPart" hidden></p><section><h3 id="cFam"></h3><div id="cList" class="rows"></div></section></div></dialog>
 <div id="toast" role="status" hidden></div>
-<nav aria-label="Sections"><button data-t="learn"><b>学</b>Learn</button><button data-t="quiz"><b>考</b>Quiz</button><button data-t="write"><b>写</b>Write</button><button data-t="words"><b>词</b>Words</button></nav>
+<nav aria-label="Sections"><button data-t="learn"><b>学</b>Learn</button><button data-t="quiz"><b>考</b>Quiz</button><button data-t="link"><b>连</b>Links</button><button data-t="write"><b>写</b>Write</button><button data-t="words"><b>词</b>Words</button></nav>
 
 <script src="vendor/hanzi-writer.min.js"></script>
+<script src="links.js"></script>
 <script>{
 // Words in list order, 50 per topic: [Chinese, pinyin, English]. A word's id is its position.
 const W=[["责任感","zérèngǎn","sense of responsibility"],
@@ -1166,14 +1201,24 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const day=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
 const top=i=>Math.floor(i/50),shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const range=(a,b)=>Array.from({length:b-a},(_,i)=>a+i),plain=s=>s.normalize('NFD').replace(/[\u0300-\u036f\s'’-]/g,'').toLowerCase();
-const PL=W.map(w=>plain(w[1]));
+// ---- links between words (links.js). Words outside the 1,000 get ids from 1000 up and are never studied or saved.
+const N=W.length,L=self.LINKS||{chars:{},parts:{},pairs:[],extra:[],syl:[]};W.push(...L.extra);
+const PL=W.map(w=>plain(w[1])),SY=L.syl.map(s=>s.split(' ')),short=s=>s.split(';')[0];
+const ID={},FAM=new Map(),PAIR={};
+W.forEach((w,i)=>{if(ID[w[0]])return ID[w[0]].push(i);ID[w[0]]=[i];for(const c of new Set(w[0]))FAM.has(c)?FAM.get(c).push(i):FAM.set(c,[i])});
+for(const[t,a,b]of L.pairs)for(const[x,y]of[[a,b],[b,a]])for(const i of ID[x]||[])if(ID[y])(PAIR[i]??=[]).push([t,ID[y][0]]);
+const opp=i=>(PAIR[i]||[]).filter(p=>p[0]==='o').map(p=>p[1]);
+const home=i=>i<N?top(i):top((PAIR[i]||[])[0]?.[1]??0);
+const sense=(i,k)=>{const w=W[i][0],c=[...w][k];return L.chars[w+'/'+c]||L.chars[c+(SY[i]?.[k]||'')]||L.chars[c]||''};
+const blocks=(i,o={})=>[...W[i][0]].map((c,k)=>`<button data-c="${c}" class="${o.vs!=null&&!W[o.vs][0].includes(c)?'chg':''}"><b lang="zh-CN">${c}</b>${o.py?`<small>${esc(SY[i]?.[k])}</small>`:''}<small class="soft">${esc(o.full?sense(i,k):short(sense(i,k)))}</small></button>`).join('');
+const canBuild=i=>i<N&&[...W[i][0]].length>1&&[...W[i][0]].length<6&&![...W[i][0]].some((c,k)=>!sense(i,k)||/[\u4e00-\u9fff]/.test(sense(i,k)));
 
 // ---- progress: w[id]=[box, due day, saved at]; d[day]=[new, reviews]
 let S={w:{},d:{},set:{topic:'all',n:10,dir:'zh',auto:false,t:0},reset:0};
 
 function merge(o){ // newest record of each word wins
   if((o.reset||0)>S.reset){S.reset=o.reset;S.d={};for(const k in S.w)if(S.w[k][2]<S.reset)delete S.w[k]}
-  for(const k in o.w||{}){const v=o.w[k];if(W[k]&&Array.isArray(v)&&v[2]>=S.reset&&(!S.w[k]||S.w[k][2]<v[2]))S.w[k]=[...v]}
+  for(const k in o.w||{}){const v=o.w[k];if(k<N&&W[k]&&Array.isArray(v)&&v[2]>=S.reset&&(!S.w[k]||S.w[k][2]<v[2]))S.w[k]=[...v]}
   if((o.reset||0)>=S.reset)for(const k in o.d||{}){const a=S.d[k]||[0,0],b=o.d[k];S.d[k]=[Math.max(a[0],b[0]),Math.max(a[1],b[1])]}
   if(o.set&&(o.set.t||0)>S.set.t)S.set={...S.set,...o.set}}
 try{merge(JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
@@ -1212,7 +1257,7 @@ function card(){const i=Q[0],has=i!=null;
     const nx=Math.min(...Object.values(S.w).map(v=>v[1]));$('doneP').textContent=isFinite(nx)?`Your next review is ${ago(Math.max(1,nx-day()))}.`:'';
     $('extra').disabled=!f;$('extra').textContent=f?`Learn ${f} more words`:'Every word here is started';return stats()}
   const[z,p,e]=W[i],zh=S.set.dir==='zh';squares(zh||open?z:'？'.repeat([...z].length));
-  $('answer').innerHTML=open?`<p class="py">${esc(p)}</p><p class="en">${esc(e)}</p>${EX[i]?`<div class="eg"><p class="zh" lang="zh-CN">${mark(i)}</p><p class="soft">${esc(EX[i][2])}</p></div>`:''}`:zh?`<p class="soft">${S.w[i]?'Review':'New word'}: ${T[top(i)][0]}</p>`:`<p class="py">${esc(e)}</p>`;
+  $('answer').innerHTML=open?`<p class="py">${esc(p)}</p><p class="en">${esc(e)}</p>${[...z].length>1&&L.syl.length?`<div class="bk">${blocks(i)}</div>`:''}${(PAIR[i]||[]).slice(0,1).map(([t,j])=>`<button class="opp" data-w="${j}"><span>${t==='o'?'Opposite':'Goes with'}</span><b lang="zh-CN">${W[j][0]}</b>${esc(W[j][2])}</button>`).join('')}${EX[i]?`<div class="eg"><p class="zh" lang="zh-CN">${mark(i)}</p><p class="soft">${esc(EX[i][2])}</p></div>`:''}`:zh?`<p class="soft">${S.w[i]?'Review':'New word'}: ${T[top(i)][0]}</p>`:`<p class="py">${esc(e)}</p>`;
   $('show').hidden=open;$('grades').hidden=!open;$('cSay').hidden=!zh&&!open;$('cMore').hidden=!open;
   const b=S.w[i]?.[0]||0;$('gG').textContent=ago(STEP[Math.min(b+1,7)]);$('gE').textContent=ago(STEP[Math.min(b+3,7)]);stats()}
 function flip(){if(Q[0]==null||open)return;open=true;card();if(S.set.auto)say(Q[0],true);$('grades').children[1].focus({preventScroll:true})}
@@ -1240,20 +1285,37 @@ on('sDir',e=>{open=false;setv({dir:e.target.value})},'change');on('sAuto',e=>set
 // ---- quiz: ten questions, wrong options from the same topic
 let q=null;
 function qStart(){let p=pool($('qTopic').value);if(p.length<4){$('qTopic').value='all';p=pool('all');toast('Learn a few words first. Using all words for now.')}
+  const k=$('qKind').value,ok=k==='op'?i=>opp(i).length:k==='bu'?canBuild:()=>1;p=p.filter(ok);if(!p.length){$('qTopic').value='all';p=pool('all').filter(ok);toast('None in the words you have started. Using all words.')}
   q={list:shuf(p).slice(0,10),n:0,ok:0,miss:[]};qAsk()}
-function qAsk(){$('qMiss').innerHTML='';$('qNext').hidden=true;const i=q.list[q.n],w=W[i];let k=$('qKind').value;
-  const sound=voice();if(k==='mix')k=['zh','en','py',...(sound?['au']:[])][Math.random()*(sound?4:3)|0];
+function qAsk(){$('qMiss').innerHTML=$('qWhy').innerHTML='';$('qNext').hidden=true;const i=q.list[q.n],w=W[i];let k=$('qKind').value;
+  const sound=voice();if(k==='mix')k=shuf(['zh','en','py',...(sound?['au']:[]),...(opp(i).length?['op']:[]),...(canBuild(i)?['bu']:[])])[0];
+  q.i=q.a=i;q.k=k;q.pick=null;$('qN').textContent=`${q.n+1} of ${q.list.length}`;if(k==='op')return qOpp();if(k==='bu')return qBuild();
   const bad=[];for(const j of shuf(range(top(i)*50,top(i)*50+50)))if(bad.length<3&&![i,...bad].some(x=>W[x][0]===W[j][0]||W[x][2]===W[j][2]||PL[x]===PL[j]))bad.push(j);
-  q.i=i;q.k=k;q.o=shuf([i,...bad]);q.pick=null;
-  $('qN').textContent=`${q.n+1} of ${q.list.length}`;
+  q.o=shuf([i,...bad]);
   $('qAsk').innerHTML=k==='zh'?`<p class="h" lang="zh-CN">${w[0]}</p>`:k==='en'?`<p class="t">${esc(w[2])}</p>`:k==='py'?`<p class="t">${esc(w[1])}</p>`:'<button id="qSay" style="min-width:160px;min-height:80px;font-size:20px">Play the word</button>';
   $('qSay')?.addEventListener('click',()=>say(i));if(k==='au'&&q.n)say(i,true);qDraw()}
-function qDraw(){const p=q.pick!=null;$('qOpts').innerHTML=q.o.map(j=>`<button data-i="${j}" ${p?'disabled style="opacity:1"':''} class="${p?j===q.i?'ok':j===q.pick?'no':'':''}">${q.k==='zh'?esc(W[j][2]):`<span class="z" lang="zh-CN">${W[j][0]}</span>`}${p&&(j===q.i||j===q.pick)?`<small>${esc(q.k==='zh'?W[j][0]+' '+W[j][1]:W[j][1]+', '+W[j][2])}</small>`:''}</button>`).join('')}
-$('qOpts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||q.pick!=null)return;q.pick=+b.dataset.i;
-  if(q.pick===q.i)q.ok++;else{q.miss.push(q.i);const s=S.w[q.i];if(s){S.w[q.i]=[Math.min(s[0],1),day(),Date.now()];save();if(!Q.includes(q.i)){Q.push(q.i);card()}}}
-  qDraw();$('qNext').hidden=false;$('qNext').textContent=q.n+1<q.list.length?'Next':'See score';$('qNext').focus({preventScroll:true})});
+// opposites: wrong options come from other topics, so no near-synonym of the answer can slip in
+function qOpp(){const i=q.i,a=shuf(opp(i))[0],idiom=j=>[...W[j][0]].length===4;q.a=a;const bad=[];
+  for(const j of shuf(Object.keys(PAIR).map(Number).filter(j=>opp(j).length&&idiom(j)===idiom(a)&&(idiom(a)||(home(j)!==home(i)&&home(j)!==home(a))))))
+    if(bad.length<3&&!opp(i).includes(j)&&![i,a,...bad].some(x=>W[x][0]===W[j][0]))bad.push(j);
+  q.o=shuf([a,...bad]);$('qAsk').innerHTML=`<div><p>What is the opposite of</p><p class="h" lang="zh-CN">${W[i][0]}</p><p>${esc(W[i][1])}</p></div>`;qDraw()}
+// build the word: put its characters in order, from what each one means
+function qBuild(){const w=[...W[q.i][0]],t=home(q.i),x=[];
+  for(const j of shuf(range(t*50,t*50+50)))for(const c of W[j][0])if(x.length<Math.max(6,w.length+3)-w.length&&!w.includes(c)&&!x.includes(c)&&!w.some((_,k)=>short(L.chars[c])===short(sense(q.i,k))))x.push(c);
+  q.o=shuf([...w,...x]);q.f=[];qTiles()}
+function qTiles(){const i=q.i,w=[...W[i][0]],p=q.pick!=null;
+  $('qAsk').innerHTML=`<div style="width:100%"><p class="t">${esc(W[i][2])}</p><p class="clue">${w.map((_,k)=>esc(short(sense(i,k)))).join(' + ')}</p><div class="sq" style="--n:${w.length}">${w.map((_,k)=>`<span lang="zh-CN">${q.f[k]!=null?`<button data-f="${k}" ${p?'disabled':''} aria-label="${q.o[q.f[k]]}, tap to remove">${q.o[q.f[k]]}</button>`:''}</span>`).join('')}</div>${p?`<p class="py" style="margin-top:14px">${esc(W[i][1])}</p>`:''}</div>`;
+  $('qOpts').innerHTML=p?`<p style="text-align:center;font-size:19px">${q.pick?'Correct.':`Not quite. The word is <b style="font:28px/1.2 var(--kai);white-space:nowrap" lang="zh-CN">${W[i][0]}</b>`}</p>`:`<div class="tiles" lang="zh-CN">${q.o.map((c,k)=>`<button data-c="${k}" ${q.f.includes(k)?'disabled':''}>${c}</button>`).join('')}</div>`}
+$('qAsk').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b&&q.pick==null){q.f.splice(+b.dataset.f,1);qTiles()}});
+function qWhy(){const i=q.i,a=q.a;$('qWhy').innerHTML=q.k==='op'?`<div class="bk">${blocks(i,{vs:a})}</div><div class="bk">${blocks(a,{vs:i})}</div>`:[...W[i][0]].length>1&&L.syl.length?`<div class="bk">${blocks(i)}</div>`:''}
+function qMark(ok){if(ok)q.ok++;else{q.miss.push(q.i);const s=S.w[q.i];if(s){S.w[q.i]=[Math.min(s[0],1),day(),Date.now()];save();if(!Q.includes(q.i)){Q.push(q.i);card()}}}
+  qWhy();$('qNext').hidden=false;$('qNext').textContent=q.n+1<q.list.length?'Next':'See score';$('qNext').focus({preventScroll:true})}
+function qDraw(){const p=q.pick!=null;$('qOpts').innerHTML=q.o.map(j=>`<button data-i="${j}" ${p?'disabled style="opacity:1"':''} class="${p?j===q.a?'ok':j===q.pick?'no':'':''}">${q.k==='zh'?esc(W[j][2]):`<span class="z" lang="zh-CN">${W[j][0]}</span>`}${p&&(j===q.a||j===q.pick)?`<small>${esc(q.k==='zh'?W[j][0]+' '+W[j][1]:W[j][1]+', '+W[j][2])}</small>`:''}</button>`).join('')}
+$('qOpts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||q.pick!=null)return;
+  if(q.k==='bu'){q.f.push(+b.dataset.c);const n=[...W[q.i][0]].length;if(q.f.length===n)q.pick=q.f.map(k=>q.o[k]).join('')===W[q.i][0]?1:0;qTiles();if(q.pick!=null)qMark(q.pick);return}
+  q.pick=+b.dataset.i;qDraw();qMark(q.pick===q.a)});
 on('qNext',()=>{if(q.n>=q.list.length)return qStart();if(++q.n<q.list.length)return qAsk();
-  $('qN').textContent='';$('qOpts').innerHTML='';$('qAsk').innerHTML=`<div><p class="big" style="font-size:52px">${q.ok} of ${q.list.length}</p><p>${q.miss.length?'Look over the ones you missed.':'Every one correct.'}</p></div>`;
+  $('qN').textContent='';$('qOpts').innerHTML=$('qWhy').innerHTML='';$('qAsk').innerHTML=`<div><p class="big" style="font-size:52px">${q.ok} of ${q.list.length}</p><p>${q.miss.length?'Look over the ones you missed.':'Every one correct.'}</p></div>`;
   $('qMiss').innerHTML=q.miss.map(i=>`<button data-i="${i}"><span class="zh">${W[i][0]}</span><span>${esc(W[i][1])}, ${esc(W[i][2])}</span></button>`).join('');$('qNext').textContent='New quiz'});
 $('qMiss').addEventListener('click',e=>{const b=e.target.closest('button');if(b)detail(+b.dataset.i)});
 on('qTopic',qStart,'change');on('qKind',qStart,'change');
@@ -1294,18 +1356,50 @@ on('resetY',()=>{S={...S,w:{},d:{},reset:Date.now()};save();$('reset').hidden=fa
 // ---- word details
 let di=null;
 function detail(i){di=i;const s=S.w[i];$('dH').textContent=W[i][0];$('dPy').textContent=W[i][1];$('dEn').textContent=W[i][2];
-  $('dSt').textContent=T[top(i)][0];$('dK').textContent=s&&s[0]>=KNOWN?'Study this again':'I know this';builtin();if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
+  $('dSt').textContent=i<N?T[top(i)][0]:'Extra word';$('dW').hidden=$('dK').hidden=i>=N;
+  $('dBuild').hidden=!L.syl.length;$('dBuild').querySelector('.bk').innerHTML=blocks(i,{full:1,py:1});$('dPair').hidden=!PAIR[i];$('dPair').querySelector('.rows').innerHTML=(PAIR[i]||[]).map(([t,j])=>row(j,W[i][0],t==='o'?'Opposite':'Goes with')).join('');
+  $('dK').textContent=s&&s[0]>=KNOWN?'Study this again':'I know this';builtin();if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0}
 on('ownSay',()=>speak(EX[di][0]));on('dX',()=>$('dlg').close());on('dlg',e=>{if(e.target===$('dlg'))$('dlg').close()});on('dSay',()=>say(di));
 on('dW',()=>{$('dlg').close();go('write',di)});
 on('dK',()=>{const k=S.w[di]?.[0]>=KNOWN;S.w[di]=k?[0,day(),Date.now()]:[5,day()+STEP[5],Date.now()];save();
   if(!k)Q=Q.filter(x=>x!==di);else if(!Q.includes(di))Q.push(di);last=null;open=false;card();if(tab==='words')words();$('dlg').close();toast(k?'Back in your reviews':'Marked as known')});
+// ---- one character: what it means, its parts, and every word it builds
+const row=(j,not,tag)=>`<button data-w="${j}"><span class="z" lang="zh-CN">${[...W[j][0]].map(c=>not.includes(c)===!tag?`<span class="hot">${c}</span>`:c).join('')}</span><span>${esc(W[j][2])}<small>${esc(W[j][1])}${tag?`. ${tag}`:''}</small></span></button>`;
+let cc=null;
+function char(c){cc=c;const f=FAM.get(c)||[],rd=new Map();for(const i of f)[...W[i][0]].forEach((x,k)=>{const y=SY[i]?.[k];if(x===c&&y&&!/^[a-z]+$/.test(y))rd.set(y,(rd.get(y)||0)+1)});
+  const ys=[...rd].sort((a,b)=>b[1]-a[1]).map(x=>x[0]),alt=ys.filter(y=>L.chars[c+y]);
+  $('cH').textContent=c;$('cPy').textContent=ys.join(' / ');$('cEn').textContent=[...(alt.length&&alt.length===ys.length?[]:[L.chars[c]]),...alt.map(y=>`${y}: ${L.chars[c+y]}`)].join('. ');
+  const p=L.parts[c];$('cPart').hidden=!p;if(p)$('cPart').innerHTML=`<b class="zh" lang="zh-CN">${p[0]}</b> ${esc(p[1])} hints at the meaning. <b class="zh" lang="zh-CN">${p[2]}</b> ${esc(p[3])} hints at the sound.`;
+  $('cFam').textContent=f.length>1?`${f.length} words with ${c}`:`The only word here with ${c}`;$('cList').innerHTML=f.map(j=>row(j,c)).join('');
+  if(!$('cdl').open)$('cdl').showModal();$('cdl').scrollTop=0}
+on('cX',()=>$('cdl').close());on('cdl',e=>{if(e.target===$('cdl'))$('cdl').close()});on('cSnd',()=>speak(cc));
+for(const x of['answer','qWhy','dlg','cdl','kBody'])$(x).addEventListener('click',e=>{const c=e.target.closest('[data-c]'),w=e.target.closest('[data-w]');if(c)char(c.dataset.c);else if(w){$('cdl').close();detail(+w.dataset.w)}});
+
+// ---- links: opposites and word building
+let kk='op',kAll=false;
+$('kTopic').innerHTML=topicOpts('<option value="all">All topics</option><option value="seen">Words I have started</option>');
+function links(){const ids=new Set(pool($('kTopic').value));document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===kk));
+  $('kGo').textContent=kk==='op'?'Practise opposites':'Practise building words';$('kHideL').hidden=kk!=='op';
+  const none='<p class="soft" style="padding-block:20px">Nothing here yet. Learn a few words, or choose another topic.</p>';
+  if(kk==='op'){const hide=$('kHide').checked,g=[[],[],[]];
+    for(const[t,a,b]of L.pairs)if(ID[a]&&ID[b]&&($('kTopic').value==='all'||[...ID[a],...ID[b]].some(i=>ids.has(i))))g[t==='r'?2:[...a].some(c=>b.includes(c))?0:1].push([ID[a].find(i=>ids.has(i))??ID[a][0],ID[b].find(i=>ids.has(i))??ID[b][0]]);
+    const half=(i,o,h)=>h?`<button class="hid" data-h="${i},${o}">Tap to check</button>`:`<button data-w="${i}"><b lang="zh-CN">${[...W[i][0]].map(c=>W[o][0].includes(c)?c:`<span class="hot">${c}</span>`).join('')}</b><small>${esc(W[i][1])}</small><span>${esc(W[i][2])}</span></button>`;
+    links.half=half;
+    $('kBody').innerHTML=[['Shared character','Remember the red character and you know both words.'],['Different words','Learn these two as one unit.'],['Go together','Not opposites, but easier to remember side by side.']].map(([h,p],n)=>g[n].length?`<h2>${h}</h2><p class="soft">${p}</p>${g[n].map(([a,b])=>`<div class="pr">${half(a,b)}<i aria-hidden="true">${n===2?'+':'↔'}</i>${half(b,a,hide)}</div>`).join('')}`:'').join('')||none}
+  else{const f=[...FAM].filter(([c,v])=>v.length>1&&v.some(i=>ids.has(i))).sort((a,b)=>b[1].length-a[1].length),n=kAll?f.length:48;
+    $('kBody').innerHTML=f.length?`<p class="soft" style="margin-top:14px">Learn one character and you have a clue to every word it builds. Most useful first.</p><div id="kTiles">${f.slice(0,n).map(([c,v])=>`<button data-c="${c}"><b lang="zh-CN">${c}</b><span>${esc(short(L.chars[c]||''))}</span><small>${v.length} words</small></button>`).join('')}</div>${f.length>n?`<button id="kMore" style="width:100%;margin-top:14px">Show all ${f.length} characters</button>`:''}`:none}}
+document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){kk=b.dataset.k;links()}});
+$('kBody').addEventListener('click',e=>{const h=e.target.closest('[data-h]');if(h){const[i,o]=h.dataset.h.split(',').map(Number);h.outerHTML=links.half(i,o)}else if(e.target.id==='kMore'){kAll=true;links()}});
+on('kTopic',()=>{kAll=false;links()},'change');on('kHide',links,'change');
+on('kGo',()=>{$('qTopic').value=$('kTopic').value;$('qKind').value=kk;go('quiz');qStart()});
 // ---- sections
-function go(t,i){tab=t;for(const x of['learn','quiz','write','words'])$(x).hidden=x!==t;
+const TABS=['learn','quiz','link','write','words'];
+function go(t,i){tab=t;for(const x of TABS)$(x).hidden=x!==t;
   document.querySelectorAll('nav button').forEach(b=>b.dataset.t===t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   if(location.hash.slice(1)!==t)history.replaceState(null,'','#'+t);
-  if(t==='quiz'&&!q)qStart();if(t==='write'&&(i!=null||wi==null))wWord(i);if(t==='words')words();if(t==='learn')card();scrollTo(0,0)}
+  if(t==='quiz'&&!q)qStart();if(t==='write'&&(i!=null||wi==null))wWord(i);if(t==='words')words();if(t==='link')links();if(t==='learn')card();scrollTo(0,0)}
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.t)});
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==tab&&['learn','quiz','write','words'].includes(h))go(h)});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==tab&&TABS.includes(h))go(h)});
 // ---- backup: a file the learner keeps, merged back in on restore
 on('bSave',()=>{const a=document.createElement('a'),d=new Date();a.href=URL.createObjectURL(new Blob([JSON.stringify({app:KEY,...S})],{type:'application/json'}));
   a.download=`chinese-1000-backup-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5e3)});
@@ -1318,6 +1412,6 @@ on('bFile',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
     save();build();card();words();toast(`Restored. ${Object.keys(S.w).length} words started`)}
   catch{toast('That file is not a backup from this app')}},'change');
 
-settings();build();{const h=location.hash.slice(1);go(['learn','quiz','write','words'].includes(h)?h:'learn')}
+settings();build();{const h=location.hash.slice(1);go(TABS.includes(h)?h:'learn')}
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }</script></body></html>

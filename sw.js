@@ -1,7 +1,7 @@
 // Offline support. The app's own files: network first for the page, cached copy
 // then background refresh for the rest. Pinned fonts from the CDNs: cache first.
-const CACHE = 'learn-chinese-v1';
-const CORE = ['./', 'examples.json', 'manifest.webmanifest', 'vendor/hanzi-writer.min.js', 'icons/icon-192.png'];
+const CACHE = 'learn-chinese-v2';
+const CORE = ['./', 'examples.json', 'links.js', 'manifest.webmanifest', 'vendor/hanzi-writer.min.js', 'icons/icon-192.png'];
 const STROKES = Array.from({ length: 20 }, (_, i) => `strokes/t${i}.json`);
 const FONTS = ['cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
